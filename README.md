@@ -10,6 +10,16 @@ You're the wrestler. You charge through straw, belly flop through crates, and kn
 
 ![Jumping around and slamming rice balls](build/gifs/platforming.gif) ![Throwing salt at everybody](build/gifs/salt.gif) ![The first boss, a tower of darumas](build/gifs/boss.gif)
 
+## Play it online, with sound!
+
+**[Play it right here, in your browser.](https://www.ryanboyd.io/software/sumo-please/)** You don't need a calculator, and there's nothing to install.
+
+That's right, with sound! It's the year 2026, and technology has finally advanced far enough for games to make noise. There's music. There are jingles. When you slap a rice ball, you can *hear* it. Wow!
+
+It gets better. **You can play with a controller, too.** Plug it in, press a button, and you're playing a calculator game on a gamepad, like the future always promised. And below the game, the page keeps track of your rank, your tablets, your stars, and your cups. The game already has a metagame, so this is the meta-metagame.
+
+## What's in it
+
 There are four worlds with a boss at the end of each one, and every boss teaches you a move. You'll need it. The next world has things in the way that only that move gets past, and so does the next boss.
 
 There are also eight lost tablets, and some of them are hidden better than others. Every second one teaches you something. You can find all of them before the last boss, so they're worth looking for.
@@ -30,7 +40,7 @@ Press MODE to see how you're doing. If you find all the tablets and all the star
 
 ## Playing it
 
-Open `build/web/index.html` in a browser. It's a whole calculator in one page, with the game already on it, and a crowd. If the file isn't there, build it first (see below).
+The easiest way is [online](https://www.ryanboyd.io/software/sumo-please/). If you'd rather have your own copy, open `build/web/index.html` in a browser. It's a whole calculator in one page, with the game already on it, and a crowd. If the file isn't there, build it first (see below).
 
     Calculator        Keyboard        What it does
     Left, right       Left, right     Walk
