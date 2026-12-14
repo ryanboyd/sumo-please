@@ -1,0 +1,31 @@
+# everything in here gets made by build.bat or tools/build.py. that includes play.html, which
+# has TI's ROM inside, so it really can't go on the internet. only the gifs go in, because the
+# readme shows them.
+/build/*
+!/build/gifs/
+
+# the zip for ticalc.org. the build makes this one too, it just ends up in another folder.
+/ticalc/*.zip
+
+# what python leaves behind.
+__pycache__/
+*.pyc
+
+# calculator ROMs. they belong to TI, and everybody has to bring their own.
+*.rom
+*.8xu
+
+# emulators, and what they leave lying around. wabbitemu isn't ours either.
+*.exe
+*.dll
+*.sav
+*.wbt
+
+# settings for whoever's working on it, and junk from windows, macs and editors
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini

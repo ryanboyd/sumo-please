@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<!--
+/*LICENSE*/
+-->
+<!--
+  the page for everybody. same game, same emulator, but no ROM, so this one can go on the
+  internet. standin.js does what the ROM would do.
+
+  it's a sumo hall. the screen hangs under the roof they have over the ring, with the purple
+  curtain and the four tassels, one for each season. the banners are the ones outside a
+  tournament, with the wrestlers' names on them. and the list further down is a banzuke, the
+  ranking sheet, where the letters get smaller the less important you are.
+
+  the crowd is watching the game. this page looks into the calculator's memory, so when he
+  lands on his belly the whole hall shakes, and when a boss goes down they throw their
+  cushions, which is what people really do when a favorite loses.
+
+  this file is only the template. tools/build.py pastes the rest into it and saves it as
+  build/web/index.html. so change this one, not that one.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sumo, Please! The Great Chanko Heist</title>
+<meta name="description" content="A sumo platformer for a graphing calculator, in four shades of gray. Play it right here.">
+<meta name="theme-color" content="#f3b62f">
+<style>
+  :root {
+    color-scheme: light;
+    --hall: #f3b62f; --curtain: #4b2a7b; --curtain-dark: #36195f; --ink: #1c1420; --wood: #4a2619;
+    --clay: #d4905a; --clay-dark: #7a4222; --straw: #f0d88f; --straw-dark: #a97f35;
+    --red: #cf3326; --green: #1c7549; --white: #fff;
+    --screen: min(100vw - 40px, max(340px, min(720px, (100svh - 270px) * 1.5)));
+    --round: ui-rounded, "Hiragino Maru Gothic ProN", "Trebuchet MS", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--ink); }
+  body { margin: 0; color: var(--ink); font: 17px/1.55 var(--round); overflow-x: hidden; -webkit-text-size-adjust: 100%; }
+  h1, h2, p, ol, dl, dd { margin: 0; padding: 0; }
+  a { color: inherit; text-underline-offset: 3px; }
+  .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* anything in our own little letters. the script swaps the text for a drawing. */
+  .px svg { display: block; height: var(--tall, 20px); width: auto; fill: currentColor; overflow: visible; }
+  canvas.who { display: block; image-rendering: pixelated; }
+
+  /* ---- the hall */
+  .hall { position: relative; background: var(--hall); overflow: hidden; }
+  .ring { position: relative; width: var(--screen); margin: 0 auto; z-index: 2; }
+  .roof { position: relative; height: 44px; margin: 0 -46px; }
+  .roof::before { content: ""; position: absolute; inset: 12px 0 0; background: repeating-linear-gradient(90deg, #0000 0 22px, #0003 22px 25px), var(--wood);
+                  clip-path: polygon(13% 0, 87% 0, 100% 100%, 0 100%); }
+  .roof::after { content: ""; position: absolute; left: 11%; right: 11%; top: 3px; height: 12px; border-radius: 3px;
+                 background: repeating-linear-gradient(90deg, var(--straw) 0 14px, #0000 14px 46px), var(--ink); }
+  /* the curtain. the waves at the bottom are cut out with a row of circles. */
+  .curtain { position: relative; margin: 0 -30px; height: 92px; display: grid; place-items: center; padding-bottom: 14px; color: var(--white);
+             background: repeating-linear-gradient(90deg, #0000 0 26px, #0002 26px 30px), linear-gradient(var(--curtain-dark) 0 6px, var(--curtain) 6px);
+             mask: radial-gradient(30px 22px at 50% 0, #000 98%, #0000) 50% 100% / 60px 22px repeat-x, linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 21px) no-repeat; }
+  .curtain h1 { display: grid; justify-items: center; gap: 7px; filter: drop-shadow(3px 3px 0 var(--ink)); }
+  .curtain h1 .px { --tall: min(38px, var(--screen) * .07); } .curtain h1 .px + .px { --tall: min(15px, var(--screen) * .032); color: var(--hall); }
+  .tassel { position: absolute; top: 120px; width: 20px; height: 104px; z-index: 3; transform-origin: 50% 0; animation: sway 4s ease-in-out infinite alternate; pointer-events: none;
+            background: linear-gradient(#0000 34px, #0003 34px 40px, #0000 40px), repeating-linear-gradient(90deg, #0000 0 4px, #0002 4px 5px), var(--c);
+            clip-path: polygon(38% 0, 62% 0, 62% 18%, 85% 24%, 100% 100%, 0 100%, 15% 24%, 38% 18%); }
+  .tassel:nth-of-type(1) { left: -42px; --c: var(--green); } .tassel:nth-of-type(2) { left: -20px; --c: var(--red); animation-delay: -1.2s; }
+  .tassel:nth-of-type(3) { right: -20px; --c: var(--white); animation-delay: -2.1s; } .tassel:nth-of-type(4) { right: -42px; --c: var(--ink); animation-delay: -.7s; }
+  @keyframes sway { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
+
+  /* the glass, the same as on our own page: backing, shadows, pixels, and the lines between. */
+  .case { position: relative; margin-top: -8px; padding: 14px 14px 18px; background: var(--ink); }
+  .glass { display: grid; place-items: center; width: 100%; aspect-ratio: 3 / 2; padding: 2%; border-radius: 4px;
+           background: linear-gradient(165deg, #b3bfa0, #a3af90 60%, #98a486); box-shadow: inset 0 3px 9px #0009, inset 0 0 3px #000a; }
+  .glass.plain { background: #fff; box-shadow: none; }
+  .lcd { position: relative; }
+  .lcd > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #lcd { image-rendering: pixelated; }
+  #shadow { opacity: .26; transform: translate(.5%, .9%); }
+  .plain #shadow, .plain #gaps { display: none; }
+  /* when you've quit. */
+  #bye { position: absolute; inset: 14px 14px 18px; display: grid; place-content: center; justify-items: center; gap: 18px; text-align: center; padding: 16px;
+         background: var(--curtain); color: var(--white); border-radius: 4px; }
+  #bye[hidden] { display: none; }
+  #bye .px { --tall: 25px; }
+
+  /* the edge of the ring: a row of straw bales, and the clay underneath. */
+  .bales { position: relative; z-index: 2; height: 30px; background: radial-gradient(ellipse 44px 15px at 50% 50%, var(--straw) 0 80%, var(--straw-dark) 82% 97%, #0000 99%) 50% 0 / 84px 30px repeat-x, var(--clay-dark); }
+  .clay { position: relative; background: var(--clay); padding: 14px 20px 18px; }
+  .bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; width: max(var(--screen), 860px); max-width: 100%; margin: 0 auto; }
+  #status { margin-right: auto; font-weight: 700; }
+  .names { max-width: 34em; margin-top: 20px; }
+  .thumbs { display: none; }
+  h2.second { margin-top: 34px; }
+  button.flat { font: inherit; font-weight: 700; color: var(--white); background: var(--ink); border: 0; border-radius: 99px; padding: 7px 18px; cursor: pointer; }
+  button.flat:hover { background: var(--curtain); }
+  #bye button.flat { background: var(--red); font-size: 18px; padding: 10px 26px; }
+  :focus-visible { outline: 3px solid var(--white); outline-offset: 2px; box-shadow: 0 0 0 6px var(--ink); border-radius: 8px; }
+
+  /* the crowd, left and right of the screen. click on them, they talk. */
+  .crowd { position: absolute; bottom: 0; display: flex; align-items: flex-end; gap: 6px; z-index: 3; }
+  .crowd.left { right: calc(50% + var(--screen) / 2 + 22px); } .crowd.right { left: calc(50% + var(--screen) / 2 + 22px); }
+  .crowd button { position: relative; border: 0; background: none; padding: 0; cursor: pointer; transform-origin: 50% 100%; }
+  /* one of their pixels is as big as there's room for, three of them have to fit on each side. */
+  .crowd { --p: clamp(2.5px, (50vw - var(--screen) / 2 - 56px) / 58, 5.5px); }
+  .crowd .who { height: calc(var(--p) * 16); }
+  .crowd .big .who { height: calc(var(--p) * 25.6); }
+  .crowd.left .who { transform: scaleX(var(--face, 1)); }
+  .says { position: absolute; bottom: calc(100% + 14px); left: 50%; width: max-content; max-width: 190px; translate: -50% 0; padding: 8px 13px; font: 15px/1.35 var(--round); text-align: center;
+          background: var(--white); border: 3px solid var(--ink); border-radius: 12px; pointer-events: none; z-index: 5; }
+  .says::after { content: ""; position: absolute; top: 100%; left: 50%; translate: -50% 0; border: 9px solid #0000; border-top-color: var(--ink); }
+
+  /* the banners outside. */
+  .flag { position: absolute; top: 46px; bottom: 0; width: 64px; z-index: 1; border-left: 7px solid var(--wood); }
+  .flag div { display: flex; flex-direction: column; align-items: center; gap: 9px; height: max-content; padding: 16px 0 20px; background: var(--c); color: var(--t, #fff);
+              border: solid var(--ink); border-width: 0 0 8px; transform-origin: 0 0; animation: flap 3.2s ease-in-out infinite alternate; animation-delay: var(--d, 0s); }
+  .flag .px { --tall: 20px; display: grid; gap: 7px; justify-items: center; }
+  @keyframes flap { from { transform: skewY(-2deg) scaleX(1); } to { transform: skewY(3deg) scaleX(.93); } }
+  .f1 { right: calc(50% + var(--screen) / 2 + 150px); --c: var(--red); } .f2 { right: calc(50% + var(--screen) / 2 + 250px); --c: var(--curtain); --d: -1s; }
+  .f3 { left: calc(50% + var(--screen) / 2 + 150px); --c: var(--green); --d: -2s; } .f4 { left: calc(50% + var(--screen) / 2 + 250px); --c: var(--white); --t: var(--ink); --d: -.5s; }
+
+  .quake .ring, .quake .crowd, .quake .bales { animation: quake .28s steps(5) 1; }
+  @keyframes quake { 0%, 100% { translate: 0 0; } 20% { translate: 0 7px; } 40% { translate: 2px -5px; } 60% { translate: -2px 4px; } 80% { translate: 0 -2px; } }
+  .cushion { position: absolute; top: 0; left: 0; z-index: 6; height: 56px; pointer-events: none; }
+
+  /* ---- buttons for phones */
+  .pads { display: none; justify-content: space-between; align-items: center; width: 100%; max-width: 560px; margin: 0 auto; padding: 14px 14px 4px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .pads button { display: grid; place-items: center; border: 0; padding: 0; color: var(--white); background: var(--ink); touch-action: none; cursor: pointer; }
+  .pads button.down { background: var(--red); }
+  .pads .px { --tall: 13px; pointer-events: none; }
+  .cross { display: grid; grid-template: repeat(3, 50px) / repeat(3, 50px); }
+  .cross button { border-radius: var(--r); font-size: 20px; }
+  .cross [data-key=up] { grid-area: 1 / 2; --r: 12px 12px 0 0; } .cross [data-key=left] { grid-area: 2 / 1; --r: 12px 0 0 12px; } .cross [data-key=right] { grid-area: 2 / 3; --r: 0 12px 12px 0; } .cross [data-key=down] { grid-area: 3 / 2; --r: 0 0 12px 12px; }
+  .cross::after { content: ""; grid-area: 2 / 2; background: var(--ink); margin: -1px; }
+  .moves { display: grid; grid-template: 62px 76px / 76px 76px; gap: 12px; justify-items: center; align-items: center; }
+  .moves button { border-radius: 99px; width: 62px; height: 62px; }
+  .moves .large { width: 76px; height: 76px; }
+  .moves [data-key=second] { background: var(--curtain); } .moves [data-key=alpha] { background: var(--green); }
+
+  /* ---- below the ring */
+  .under { background: var(--clay); padding: 34px 20px 56px; }
+  .inside { width: min(1040px, 100%); margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  h2.px { --tall: 25px; margin-bottom: 18px; }
+  .story { max-width: 34em; margin-bottom: 30px; }
+  .story + .px { margin-top: 0; }
+  dl.keys { display: grid; grid-template-columns: max-content 1fr; gap: 11px 18px; align-items: center; }
+  dt { font-weight: 700; }
+  kbd { display: inline-block; min-width: 30px; text-align: center; background: var(--white); border: 2px solid var(--ink); border-bottom-width: 5px; border-radius: 7px; padding: 0 8px; font: 700 15px/24px var(--round); }
+  /* the ranking sheet. */
+  .sheet { background: var(--white); border: 5px solid var(--ink); padding: 20px 22px 22px; }
+  .sheet h2 { text-align: center; }
+  .sheet h2 svg { margin: 0 auto; }
+  .ranks { list-style: none; border: solid var(--ink); border-width: 3px 0; padding: 14px 0; display: grid; gap: 13px; }
+  .ranks li { position: relative; display: grid; justify-items: center; color: #9a929c; }
+  .ranks li.me { color: var(--ink); }
+  .ranks li .px { --tall: var(--s); max-width: 100%; }
+  .ranks li .who { display: none; position: absolute; left: 0; top: 50%; height: 48px; translate: 0 -50%; }
+  .ranks li.me .who { display: block; }
+  .numbers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 8px; margin-top: 16px; text-align: center; }
+  .numbers dt { font-weight: 400; font-size: 14px; } .numbers dd { font: 700 25px/1.1 var(--round); font-variant-numeric: tabular-nums; }
+  .numbers div { display: flex; flex-direction: column-reverse; }
+
+  footer { background: var(--ink); color: #e9dfea; padding: 38px 20px 46px; }
+  footer .inside { gap: 24px 48px; }
+  footer .px { --tall: 20px; color: var(--hall); margin-bottom: 12px; }
+  footer p + p { margin-top: 10px; }
+  footer small { display: block; font-size: 14px; line-height: 1.5; }
+
+  @media (max-width: 1420px) { .f2, .f4 { display: none; } }
+  @media (max-width: 1180px) { .flag { display: none; } }
+  /* no room next to the screen? then they sit down in front of it. */
+  @media (max-width: 1100px) {
+    :root { --screen: min(100vw - 28px, max(340px, min(720px, (100svh - 330px) * 1.5))); }
+    .roof { margin: 0 -14px; } .curtain { margin: 0 -14px; } .tassel { display: none; }
+    .seats { display: flex; justify-content: center; align-items: flex-end; gap: 6px; padding-top: 12px; position: relative; z-index: 3; }
+    .crowd { position: relative; left: auto !important; right: auto !important; }
+    .crowd .who, .crowd .big .who { height: 64px; }
+  }
+  @media (max-width: 760px) {
+    .inside { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+    .curtain { height: 76px; } .roof { height: 32px; }
+    .crowd .who, .crowd .big .who { height: 48px; }
+    .ranks li .who { height: 32px; }
+  }
+  @media (pointer: coarse) {
+    :root { --screen: min(100vw - 8px, max(300px, min(720px, (100svh - 400px) * 1.5))); }
+    .pads { display: flex; }
+    .case { padding: 6px 6px 8px; } #bye { inset: 6px 6px 8px; } .glass { padding: 1.2%; }
+    .keyboard { display: none; } .thumbs { display: block; }
+  }
+  /* a phone on its side: the screen in the middle, a thumb on either side, nothing else. */
+  @media (pointer: coarse) and (orientation: landscape) and (max-height: 560px) {
+    :root { --screen: min(100vw - 350px, (100svh - 24px) * 1.5); }
+    .hall { display: grid; align-content: start; justify-items: center; }
+    .roof, .curtain, .seats { display: none; }
+    .ring { margin-top: 10px; } .case { margin: 0; }
+    .hall { padding-bottom: 10px; }
+    .pads { position: absolute; z-index: 4; top: 0; left: 0; right: 0; max-width: none; height: 100svh; padding: 0 max(10px, env(safe-area-inset-left)); pointer-events: none; }
+    .pads button { pointer-events: auto; }
+    .moves { grid-template: 56px 72px / 72px 72px; gap: 10px; }
+    .clay { width: 100%; }
+  }
+  /* a phone with a controller doesn't need the buttons, so the screen gets their space. */
+  .pad .pads { display: none; }
+  @media (pointer: coarse) { .pad { --screen: min(100vw - 8px, max(300px, min(720px, (100svh - 220px) * 1.5))); } }
+  @media (pointer: coarse) and (orientation: landscape) and (max-height: 560px) { .pad { --screen: min(100vw - 20px, (100svh - 24px) * 1.5); } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
+</style>
+</head>
+<body>
+<main>
+<div class="hall" id="hall">
+  <div class="flag f1"><div><span class="px" data-down>RICE BALL</span></div></div>
+  <div class="flag f2"><div><span class="px" data-down>SALT SHAKER</span></div></div>
+  <div class="flag f3"><div><span class="px" data-down>RUBBER DUCK</span></div></div>
+  <div class="flag f4"><div><span class="px" data-down>WET SOAP</span></div></div>
+  <div class="ring">
+    <i class="tassel"></i><i class="tassel"></i><i class="tassel"></i><i class="tassel"></i>
+    <div class="roof"></div>
+    <div class="curtain"><h1><span class="px" data-jump>SUMO, PLEASE!</span> <span class="px">THE GREAT CHANKO HEIST</span></h1></div>
+    <div class="case">
+      <div class="glass" id="glass"><div class="lcd" id="stack">
+        <canvas id="shadow" width="96" height="64" aria-hidden="true"></canvas>
+        <canvas id="lcd" width="96" height="64" role="img" aria-label="The game, on a calculator screen"></canvas>
+        <div id="gaps"></div>
+      </div></div>
+      <div id="bye" hidden>
+        <span class="px">THAT'S IT FOR TODAY</span>
+        <p>Your career is saved.</p>
+        <button class="flat" id="again">Back into the ring</button>
+      </div>
+    </div>
+  </div>
+  <div class="pads" id="pads">
+    <div class="cross">
+      <button data-key="up" aria-label="Up: talk, go through a door">&#9650;</button><button data-key="left" aria-label="Walk left">&#9664;</button>
+      <button data-key="right" aria-label="Walk right">&#9654;</button><button data-key="down" aria-label="Down: belly flop">&#9660;</button>
+    </div>
+    <div class="moves">
+      <button data-key="mode"><span class="px">MENU</span></button><button data-key="xt"><span class="px">SALT</span></button>
+      <button data-key="alpha" class="large"><span class="px">CHARGE</span></button><button data-key="second" class="large"><span class="px">JUMP</span></button>
+    </div>
+  </div>
+  <div class="seats"><div class="crowd left" id="left"></div><div class="crowd right" id="right"></div></div>
+</div>
+<div class="bales"></div>
+<div class="clay">
+  <div class="bar">
+    <span id="status" role="status">Sweeping the ring</span>
+    <button class="flat" id="pause">Pause</button>
+    <button class="flat" id="music">Music off</button>
+    <button class="flat" id="sounds">Sounds off</button>
+    <button class="flat" id="tint">Plain gray</button>
+    <button class="flat" id="restart">Start over</button>
+  </div>
+</div>
+<div class="under"><div class="inside">
+  <section>
+    <p class="story">Somebody took the chanko pot, and the men haven't eaten in nine minutes. You're the wrestler. Charge through straw, belly flop through crates, and knock rice balls into other rice balls until you get it back.</p>
+    <div class="keyboard">
+      <h2 class="px">HOW TO WRESTLE</h2>
+      <dl class="keys">
+        <dt><kbd>&larr;</kbd> <kbd>&rarr;</kbd></dt><dd>Walk</dd>
+        <dt><kbd>Z</kbd> or <kbd>Space</kbd></dt><dd>Jump. Hold it to go higher</dd>
+        <dt><kbd>X</kbd></dt><dd>Charge. Once flips them over, twice sends them flying</dd>
+        <dt><kbd>&darr;</kbd></dt><dd>In the air: belly flop</dd>
+        <dt><kbd>&uarr;</kbd></dt><dd>Talk to people, go through doors</dd>
+        <dt><kbd>C</kbd></dt><dd>Throw salt, once you know how</dd>
+        <dt><kbd>Enter</kbd></dt><dd>Menu. Go home, or save and quit</dd>
+      </dl>
+      <p class="names">The game calls them what they're called on a calculator. 2nd is Z, ALPHA is X, X,T is C, and MODE is Enter.</p>
+    </div>
+    <div class="thumbs">
+      <h2 class="px">HOW TO WRESTLE</h2>
+      <p>Hold JUMP to go higher, and press down in the air for a belly flop. Up is for talking and for doors. SALT does nothing until somebody's taught you.</p>
+      <p class="names">The game calls them what they're called on a calculator. 2nd is JUMP, ALPHA is CHARGE, X,T is SALT, and MODE is MENU.</p>
+    </div>
+    <h2 class="px second">WITH A CONTROLLER</h2>
+    <p>Connect one and press a button. Walk with the stick or the d-pad. The bottom button jumps, left or right charges, the top one throws salt, and Start is the menu.</p>
+    <p class="names">In the game, the bottom one is 2nd, left or right is ALPHA, the top one is X,T, and Start is MODE.</p>
+  </section>
+  <section class="sheet">
+    <h2 class="px">YOUR RANK</h2>
+    <ol class="ranks" id="ranks"></ol>
+    <dl class="numbers" id="numbers"></dl>
+  </section>
+</div></div>
+</main>
+<footer><div class="inside">
+  <section>
+    <h2 class="px">FOR REAL CALCULATORS</h2>
+    <p>I made this for the TI-83+ and TI-84+, and it's the same game, down to the last byte of code. <a href="sumopls.8xk" download>Get the app</a> and send it over with TI Connect. I've only tested it on emulators so far, so back up your calculator first.</p>
+  </section>
+  <section>
+    <h2 class="px">BY RYAN BOYD</h2>
+    <p>The game saves by itself, in this browser. You can close the page whenever you want.</p>
+    <p>It's free, under the MIT license. <a href="LICENSE.txt">Read it here</a>.</p>
+    <p><small>TI-83+ and TI-84+ are trademarks of Texas Instruments. They have nothing to do with this page, and there's none of their software in it.</small></p>
+  </section>
+</div></footer>
+
+<!-- the emulator and what we have instead of an OS -->
+<script>/*CORE*/</script>
+<script>/*STANDIN*/</script>
+<script>
+// the game, our letters and the pictures of everybody. WATCH says where in the calculator's
+// memory the interesting numbers are.
+const PARTS = { rom: null, app: '/*APP*/', career: [/*CAREER*/] };
+const ART = /*ART*/, WATCH = /*WATCH*/, RANKS = /*RANKS*/;
+const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// the tunes, and what ears.js has to know about the game: where the routines are that it listens
+// to, and the names of all the rooms and speech boxes.
+const SONGS = /*SONGS*/, PLACES = /*PLACES*/, ROOMS = /*ROOMS*/, TALK = /*TALK*/;
+
+// ---- our letters -----------------------------------------------------------
+// the same 3x5 letters as in the game, as a drawing, so they can be any size. screen readers
+// still get the words. data-jump makes every other letter sit a bit lower, like in the logo, and
+// data-down puts them below each other, like on a banner.
+function letters(el) {
+  const words = el.textContent, jump = 'jump' in el.dataset, dots = (ch, x, y) => {
+    let d = '';
+    (ART.font[ch] || []).forEach((row, j) => { for (let i = 0; i < 3; i++) if (row >> (3 - i) & 1) d += `M${x + i} ${y + j}h1v1h-1z`; });
+    return d;
+  };
+  const svg = (w, h, d) => `<svg viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" aria-hidden="true"><path d="${d}"/></svg>`;
+  el.innerHTML = `<span class="hidden"></span>` + ('down' in el.dataset
+    ? [...words].map(ch => svg(3, ch === ' ' ? 2 : 5, dots(ch, 0, 0)).replace('<svg', ch === ' ' ? '<svg style="height:6px"' : '<svg')).join('')
+    : svg(words.length * 4 - 1, jump ? 6 : 5, [...words].map((ch, i) => dots(ch, i * 4, jump && i % 2 ? 1 : 0)).join('')));
+  el.firstChild.textContent = words;
+}
+
+// ---- everybody else --------------------------------------------------------
+// somebody from the game as a little canvas. in there they're four shades of gray, and out here
+// each one gets colors: for white, light gray, dark gray and black.
+const INK = '#1c1420';
+const COLORS = {
+  P_WIN: ['#ffe3c4', '#eeb98d', '#cf3326', INK], P_STAND: ['#ffe3c4', '#eeb98d', '#cf3326', INK], GYOJI: ['#ffe9d2', '#5fb58c', '#1c7549', INK],
+  ONIGIRI1: ['#ffffff', '#d9d4dc', '#35503f', INK], DUCK1: ['#ffd93b', '#f09a24', '#dd4a22', INK], CAT: ['#ffffff', '#f2c48e', '#dd7a2c', INK],
+  DARUMA1: ['#ffe9d2', '#ef7a63', '#cf3326', INK], ZABUTON1: ['#f7c6e0', '#a577d8', '#6a3fa8', INK],
+};
+function portrait(name) {
+  const rows = ART.who[name], c = document.createElement('canvas'), g = c.getContext('2d');
+  c.width = rows[0].length; c.height = rows.length; c.className = 'who'; c.setAttribute('aria-hidden', 'true');
+  rows.forEach((row, y) => [...row].forEach((ch, x) => {
+    const n = '.-+#'.indexOf(ch);
+    if (n >= 0) { g.fillStyle = COLORS[name][n]; g.fillRect(x, y, 1, 1); }
+  }));
+  return c;
+}
+// who's sitting where, and what they have to say.
+const SEATS = {
+  left: [['CAT', 'the cat', 'I have money on you.'], ['ONIGIRI1', 'a rice ball', "I'm on the menu and I still came."], ['P_WIN', 'a wrestler', "I haven't eaten in nine minutes.", 'big']],
+  right: [['GYOJI', 'the referee', 'No slapping the screen.', 'big'], ['DUCK1', 'a rubber duck', 'Quack. They only wrote me the one line.'], ['DARUMA1', 'a daruma', "I'd clap, but I have no arms."]],
+};
+const crowd = [];
+function seat(side) {
+  for (const [name, who, line, size] of SEATS[side]) {
+    const b = document.createElement('button');
+    b.className = size || ''; b.setAttribute('aria-label', `Talk to ${who}`); b.append(portrait(name));
+    b.onclick = () => {
+      b.blur(); hop(b, 0);
+      document.querySelectorAll('.says').forEach(s => s.remove());
+      const s = document.createElement('span');
+      s.className = 'says'; s.textContent = line; s.setAttribute('role', 'status'); b.append(s);
+      // not over the edge of the window, though
+      const r = s.getBoundingClientRect(), over = Math.max(0, 8 - r.left) || Math.min(0, innerWidth - 8 - r.right);
+      s.style.marginLeft = `${over}px`;
+      setTimeout(() => s.remove(), 3200);
+    };
+    $(side).append(b); crowd.push(b);
+  }
+}
+const hop = (b, delay = Math.random() * 160, high = 22) => calm || b.animate(
+  [{ transform: 'none' }, { transform: 'scale(1.1,.82)', offset: .15 }, { transform: `translateY(-${high}px) scale(.94,1.08)`, offset: .5 }, { transform: 'scale(1.12,.84)', offset: .85 }, { transform: 'none' }],
+  { duration: 420, delay, easing: 'ease-out' });
+const cheer = high => crowd.forEach(b => hop(b, undefined, high));
+// everything shakes, and so does your controller if it can. taking the class off and looking at
+// the size makes the browser start over.
+function quake() {
+  if (calm) return;
+  for (const p of navigator.getGamepads?.() || [])
+    p?.vibrationActuator?.playEffect?.('dual-rumble', { duration: 140, strongMagnitude: .7, weakMagnitude: .3 })?.catch?.(() => {});
+  const h = $('hall');
+  h.classList.remove('quake'); void h.offsetWidth; h.classList.add('quake');
+}
+// and the cushions. they come from both sides and land wherever they want.
+function cushions(n = 22) {
+  if (calm) return;
+  const hall = $('hall'), W = hall.clientWidth, H = hall.clientHeight;
+  for (let i = 0; i < n; i++) {
+    const c = portrait('ZABUTON1'), from = i % 2 ? W + 60 : -120, to = Math.random() * W, top = Math.random() * H * .35, turns = (Math.random() * 3 + 1) * (i % 2 ? -360 : 360);
+    c.classList.add('cushion'); hall.append(c);
+    const at = (x, y, r) => `translate(${x}px,${y}px) rotate(${r}deg)`;
+    c.animate([{ transform: at(from, H * .8, 0), easing: 'ease-out' }, { transform: at((from + to) / 2, top, turns / 2), easing: 'ease-in' }, { transform: at(to, H + 70, turns) }],
+      { duration: 1500 + Math.random() * 900, delay: Math.random() * 1400, fill: 'both' }).onfinish = () => c.remove();
+  }
+}
+
+// ---- the ranking sheet -----------------------------------------------------
+// the best one's on top and the biggest. the last rank in the list is a secret, so it only turns
+// up once you have it.
+function fillSheet() {
+  RANKS.slice(0, 5).map((r, i) => [r, i]).reverse().forEach(([r, i]) => {
+    const li = document.createElement('li'), s = document.createElement('span');
+    s.className = 'px'; s.textContent = r; s.style.setProperty('--s', `${[10, 15, 20, 25, 35][i]}px`);
+    li.append(portrait('P_STAND'), s); li.dataset.rank = i; $('ranks').append(li);
+  });
+  for (const [id, name] of [['Wins', 'won'], ['Losses', 'lost'], ['Coins', 'yen'], ['Tablets', 'tablets of 8'], ['Stars', 'stars of 8'], ['Cups', 'cups']])
+    $('numbers').insertAdjacentHTML('beforeend', `<div><dt>${name}</dt><dd id="n${id}">0</dd></div>`);
+}
+
+// ---- watching the game -----------------------------------------------------
+// after every frame we look at a few numbers in the calculator's memory, and if one of them has
+// changed, we know what's just happened.
+let before = null;
+const bits = v => { let n = 0; for (; v; v >>= 1) n += v & 1; return n; };
+function watch(m) {
+  const on = m.inGame();
+  if ($('bye').hidden !== on) { $('bye').hidden = on; before = null; if (!on) $('again').focus({ preventScroll: true }); }
+  if (!on) return;
+  const c = m.calc, now = {};
+  for (const k in WATCH) now[k] = c.rd(WATCH[k]);
+  for (const k of ['Wins', 'Losses', 'Coins']) now[k] = c.rd16(WATCH[k]);
+  if (now.Progress > 4) return;                         // it's still starting up
+  if (before) {
+    if (now.ShakeTimer > before.ShakeTimer) quake();
+    if (now.PlCombo > before.PlCombo && now.PlCombo > 1) cheer(16 + Math.min(now.PlCombo, 6) * 6);
+    if (now.Stars !== before.Stars || now.Tablets !== before.Tablets) cheer(34);
+    if (now.Progress === before.Progress + 1 || now.Cups === before.Cups + 1) { cushions(); cheer(48); }
+  }
+  if (!before || ['Progress', 'Wins', 'Losses', 'Coins', 'Tablets', 'Stars', 'Cups', 'Wish'].some(k => now[k] !== before[k])) {
+    const legend = now.Tablets === 255 && now.Stars === 255 && now.Wish >= 8;
+    for (const li of $('ranks').children) {
+      const me = +li.dataset.rank === now.Progress;
+      li.classList.toggle('me', me);
+      if (me) li.setAttribute('aria-current', 'true'); else li.removeAttribute('aria-current');
+    }
+    const top = $('ranks').firstElementChild.querySelector('.px'), name = RANKS[legend ? 5 : 4];
+    if (top.firstChild.textContent !== name) { top.textContent = name; top.style.setProperty('--s', legend ? '25px' : '35px'); letters(top); }
+    for (const k of ['Wins', 'Losses', 'Coins', 'Cups']) $('n' + k).textContent = now[k];
+    for (const k of ['Tablets', 'Stars']) $('n' + k).textContent = bits(now[k]);
+  }
+  before = now;
+}
+const PAGE = { frame: m => { watch(m); hear(m, paused || !watching); }, hint: matchMedia('(pointer: coarse)').matches ? 'Press JUMP to start' : 'Press Z or space to start', quit: '' };
+
+seat('left'); seat('right'); fillSheet();
+document.querySelectorAll('.px').forEach(letters);
+{ // the little picture in the browser's tab
+  const l = document.createElement('link'), big = document.createElement('canvas'), g = big.getContext('2d');
+  big.width = big.height = 64; g.imageSmoothingEnabled = false; g.drawImage(portrait('P_STAND'), 0, 0, 64, 64);
+  l.rel = 'icon'; l.href = big.toDataURL(); document.head.append(l);
+}
+</script>
+<!-- the band, and the one who tells it what to play -->
+<script>/*BAND*/</script>
+<script>/*EARS*/</script>
+<!-- the machine, the glass, the keys and saving: player/play.js -->
+<script>/*PLAY*/</script>
+<script>
+// ---- thumbs ----------------------------------------------------------------
+// every finger holds one button, and if it slides onto another one it holds that instead. you
+// do that all the time with a thumb, and it's really annoying if it doesn't work.
+if (location.hash !== '#test') {
+  const fingers = new Map(), pads = $('pads');
+  const move = (id, key) => {
+    const old = fingers.get(id);
+    if (old === key) return;
+    if (key) fingers.set(id, key); else fingers.delete(id);
+    const held = [...fingers.values()];
+    if (old && !held.includes(old)) { keyUp(old); pads.querySelector(`[data-key=${old}]`).classList.remove('down'); }
+    if (key) { keyDown(key); pads.querySelector(`[data-key=${key}]`).classList.add('down'); }
+  };
+  const under = e => document.elementFromPoint(e.clientX, e.clientY)?.closest('#pads button')?.dataset.key;
+  pads.addEventListener('pointerdown', e => { const k = under(e); if (k) { e.preventDefault(); pads.setPointerCapture(e.pointerId); move(e.pointerId, k); } });
+  pads.addEventListener('pointermove', e => { if (fingers.has(e.pointerId)) { const k = under(e); if (k) move(e.pointerId, k); } });
+  for (const t of ['pointerup', 'pointercancel']) pads.addEventListener(t, e => move(e.pointerId, undefined));
+  pads.addEventListener('contextmenu', e => e.preventDefault());
+  $('again').onclick = e => { e.target.blur(); launch(); };
+
+  // ---- the band ------------------------------------------------------------
+  // a page isn't allowed to make any noise until you've pressed something, so anything will do.
+  for (const t of ['keydown', 'pointerdown', 'pointerup', 'touchend']) addEventListener(t, () => band.wake(), { passive: true });
+  // when you look at another tab the game stops by itself, but the band wouldn't notice.
+  document.addEventListener('visibilitychange', () => { if (document.hidden) band.rest(true); });
+  // the two buttons. we remember what you've picked.
+  try { Object.assign(band, JSON.parse(localStorage.getItem('sumoweb-band'))); } catch { /* then it's both */ }
+  for (const what of ['music', 'sounds']) {
+    const b = $(what), label = () => { b.textContent = `${what === 'music' ? 'Music' : 'Sounds'} ${band[what] ? 'off' : 'on'}`; };
+    label();
+    b.onclick = () => {
+      b.blur(); band[what] = !band[what]; band.turn(); label();
+      if (what === 'sounds') band.noise('coin');
+      try { localStorage.setItem('sumoweb-band', JSON.stringify({ music: band.music, sounds: band.sounds })); } catch {}
+    };
+  }
+}
+</script>
+</body>
+</html>

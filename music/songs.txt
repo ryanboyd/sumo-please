@@ -1,0 +1,457 @@
+; all the music on the web page. README.md in this folder explains how to write some.
+; the calculator doesn't get any of this, it has nothing to play it on.
+
+; ---------------------------------------------------------------- at home
+
+; the title screen. big and a little too proud of itself, like him.
+@TITLE speed=122 rooms=TITLE
+play A B A C
+[A]
+reed   d5 - a4 b4 d5 - e5 d5 | b4 - a4 g4 a4 - - . | g4 - a4 b4 d5 - b4 a4 | e4 - g4 a4 e4 - - .
+     | d5 - a4 b4 d5 - e5 g5 | a5 - g5 e5 d5 - - . | e5 - d5 b4 a4 b4 d5 e5 | d5 - - - . . . .
+koto   . a3+d4 . a3+d4 . a3+d4 . a3+d4 | . b3+d4 . b3+d4 . a3+e4 . a3+e4 | . b3+d4 . b3+d4 . b3+d4 . b3+d4 | . g3+b3 . g3+b3 . a3+e4 . a3+e4
+     | . a3+d4 . a3+d4 . a3+d4 . a3+d4 | . a3+e4 . a3+e4 . a3+d4 . a3+d4 | . b3+e4 . b3+e4 . a3+e4 . a3+e4 | . a3+d4 . a3+d4 . a3+d4 d4 .
+tuba   d2 . a2 . d2 . a2 . | g2 . d3 . a2 . e2 . | g2 . d3 . g2 . d3 . | e2 . b2 . a2 . e2 .
+     | d2 . a2 . d2 . a2 . | a2 . e3 . d2 . a2 . | e2 . b2 . a2 . e2 . | d2 . a2 . d2 . . .
+drums  K.t.K.t. | K.t.K.tt
+[B]
+flute  b4 - d5 b4 g4 - b4 - | a4 - b4 a4 e4 - - . | g4 - b4 d5 e5 - d5 b4 | d5 - b4 - a4 - - .
+     | b4 - d5 b4 e5 - d5 - | a5 - g5 e5 d5 - b4 - | g4 a4 b4 d5 e5 - d5 - | a4 - - - b4 - a4 -
+koto   g3 d4 g4 d4 g3 d4 g4 d4 | a3 e4 a4 e4 a3 e4 a4 e4 | e3 b3 e4 b3 e3 b3 e4 b3 | g3 d4 g4 d4 a3 e4 a4 e4
+     | g3 d4 g4 d4 e3 b3 e4 b3 | a3 e4 a4 e4 g3 d4 g4 d4 | e3 b3 e4 b3 e3 b3 e4 b3 | a3 e4 a4 e4 a3 e4 a4 e4
+tuba   g2 - - . d2 - - . | a2 - - . e2 - - . | e2 - - . b2 - - . | g2 - - . a2 - - .
+     | g2 - - . e2 - - . | a2 - - . g2 - - . | e2 - - . b2 - - . | a2 - - . a2 . e2 .
+drums  K...t... | K..kt.t.
+[C]
+reed   d5 e5 - d5 a4 - b4 d5 | e5 - d5 b4 a4 - - . | g4 a4 - b4 d5 - e5 - | g5 - e5 d5 e5 - - .
+     | a5 - g5 e5 d5 - e5 g5 | e5 - d5 b4 a4 - b4 d5 | e5 - e5 d5 b4 - a4 - | d5 - d5 . d5 - - .
+shami  d4 . a4 d4 . a4 d4 . | a3 . e4 a3 . e4 a3 . | g3 . d4 g3 . d4 g3 . | e3 . b3 e3 . b3 e3 .
+     | d4 . a4 d4 . a4 d4 . | a3 . e4 a3 . e4 a3 . | e3 . b3 e3 . a3 e3 . | d4 . d4 . d4 . . .
+tuba   d2 . d2 a2 . a2 d2 . | a2 . a2 e2 . e2 a2 . | g2 . g2 d2 . d2 g2 . | e2 . e2 b2 . b2 e2 .
+     | d2 . d2 a2 . a2 d2 . | a2 . a2 e2 . e2 a2 . | e2 . e2 b2 a2 . a2 . | d2 . d2 . d2 . a2 .
+drums  K.tkK.t. | K.tkK.tt | K.tkK.t. | KkKkt.tt
+
+; the stable. nobody's in a hurry here, except for lunch.
+@STABLE speed=94 swing=62 rooms=HUB
+play A A B A
+[A]
+flute  b4 - d5 - e5 - d5 b4 | a4 - g4 a4 b4 - - . | g4 - a4 b4 d5 - b4 a4 | g4 - e4 g4 a4 - - .
+     | b4 - d5 - e5 - g5 e5 | d5 - b4 a4 g4 - - . | e4 - g4 a4 b4 - a4 g4 | g4 - - - - - . .
+koto   g3 d4 g4 d4 b3 d4 g4 d4 | d3 a3 d4 a3 g3 b3 d4 b3 | e3 b3 e4 b3 g3 b3 e4 b3 | c3 g3 e4 g3 d3 a3 d4 a3
+     | g3 d4 g4 d4 b3 d4 g4 d4 | d3 a3 d4 a3 g3 b3 d4 b3 | c3 g3 e4 g3 d3 a3 d4 a3 | g3 d4 g4 d4 b3 d4 g3 .
+tuba   g2 . . . d2 . . . | d2 . . . g2 . . . | e2 . . . b2 . . . | c3 . . . d2 . . .
+     | g2 . . . d2 . . . | d2 . . . g2 . . . | c3 . . . d2 . . . | g2 . d2 . g2 . . .
+drums  K...t... | K..kt.k.
+[B]
+flute  d5 - e5 d5 b4 - g4 - | a4 - b4 a4 e4 - - . | g4 - a4 g4 e4 - d4 - | e4 g4 a4 b4 a4 - - .
+     | d5 - e5 g5 e5 - d5 - | b4 - d5 b4 a4 - - . | g4 a4 b4 d5 e5 d5 b4 a4 | g4 - - - a4 - b4 -
+koto   g3 b3 d4 b3 g3 b3 d4 b3 | a3 e4 a4 e4 a3 e4 a4 e4 | c3 g3 e4 g3 c3 g3 e4 g3 | a3 e4 a4 e4 d3 a3 d4 a3
+     | g3 b3 d4 b3 c4 g3 e4 g3 | g3 b3 d4 b3 d3 a3 d4 a3 | e3 b3 e4 b3 c3 g3 e4 g3 | g3 d4 g4 d4 d3 a3 d4 a3
+tuba   g2 . . d2 g2 . . . | a2 . . e2 a2 . . . | c3 . . g2 c3 . . . | a2 . . . d2 . . .
+     | g2 . . . c3 . . . | g2 . . . d2 . . . | e2 . . . c3 . . . | g2 . . . d2 . e2 .
+drums  K..kt... | K..kt.k.
+
+; the yard. there's always a bit of a festival going on back there.
+@YARD speed=112 rooms=YARD
+play A B A C
+[A]
+shami  a4 - a4 c5 d5 - c5 a4 | g4 - a4 - e4 - . . | g4 - g4 a4 c5 - a4 g4 | a4 - - . e4 g4 a4 c5
+     | d5 - d5 e5 g5 - e5 d5 | c5 - a4 - g4 - . . | a4 c5 a4 g4 e4 - g4 - | a4 - - . a4 - . .
+tuba   a2 . e3 . a2 . e3 . | g2 . d3 . e2 . b2 . | c3 . g2 . c3 . g2 . | a2 . e3 . a2 . e3 .
+     | d3 . a2 . g2 . d3 . | c3 . g2 . g2 . d3 . | a2 . e3 . e2 . b2 . | a2 . e3 . a2 . . .
+drums  K.K.kttt | K.K.kt.. | K.K.kttt | KtKtk.t.
+bell   . . . . a5 . . . | . . . . . . . . | . . . . g5 . . . | . . . . . . . .
+[B]
+flute  e5 - - d5 c5 - d5 - | a4 - - - . . c5 d5 | e5 - g5 e5 d5 - c5 - | d5 - - - . . . .
+     | c5 - - a4 g4 - a4 - | c5 - d5 - e5 - d5 c5 | a4 - c5 a4 g4 - e4 g4 | a4 - - - - - . .
+koto   a3 e4 a4 e4 a3 e4 a4 e4 | a3 e4 a4 e4 a3 e4 a4 e4 | c4 g4 e4 g4 c4 g4 e4 g4 | g3 d4 g4 d4 g3 d4 g4 d4
+     | c4 g4 e4 g4 c4 g4 e4 g4 | a3 e4 a4 e4 c4 g4 e4 g4 | a3 e4 a4 e4 g3 d4 g4 d4 | a3 e4 a4 e4 a3 e4 a4 e4
+tuba   a2 . . e2 a2 . . . | a2 . . e2 a2 . . . | c3 . . g2 c3 . . . | g2 . . d2 g2 . . .
+     | c3 . . g2 c3 . . . | a2 . . . c3 . . . | a2 . . . g2 . . . | a2 . . e2 a2 . . .
+drums  K..k..k. | K..k.tt.
+[C]
+shami  a5 . a5 g5 e5 . d5 . | e5 . e5 d5 c5 . a4 . | g4 a4 c5 d5 e5 . d5 . | c5 . a4 . a4 - - .
+     | a5 . a5 g5 e5 . g5 . | d5 . e5 d5 c5 . a4 . | g4 a4 c5 a4 g4 . e4 . | a4 . a4 . a4 - - .
+koto   a3+e4 . . a3+e4 . . a3+e4 . | c4+e4 . . c4+e4 . . a3+e4 . | c4+g4 . . c4+g4 . . g3+d4 . | a3+e4 . . a3+e4 . . a3+e4 .
+tuba   a2 . a2 . a2 . a2 . | c3 . c3 . a2 . a2 . | c3 . c3 . g2 . g2 . | a2 . a2 . a2 . e2 .
+drums  KtKtKttt | KtKtktkt
+
+; the ring. fifteen bouts, so it had better not get on your nerves too quickly.
+@RING speed=152 rooms=RING
+play A A B C A B
+[A]
+shami  d5 . d5 eb5 d5 . a4 . | bb4 . a4 g4 a4 - . . | d5 . d5 eb5 g5 . eb5 . | d5 - - . . . a4 bb4
+     | d5 . d5 eb5 d5 . a4 . | bb4 . a4 g4 eb4 - . . | g4 . a4 bb4 a4 . g4 . | d4 - - . d4 . . .
+tuba   d2 . d2 d2 . d2 d2 . | d2 . d2 d2 . d2 a2 . | d2 . d2 d2 . d2 d2 . | d2 . d2 d2 . a2 d2 .
+     | d2 . d2 d2 . d2 d2 . | g2 . g2 g2 . eb2 eb2 . | g2 . g2 g2 . a2 a2 . | d2 . d2 d2 . d2 . .
+drums  K..kK.t. | K..kK.tt
+[B]
+reed   g5 - eb5 - d5 - a4 - | bb4 - a4 g4 a4 - - . | g4 - bb4 - d5 - eb5 - | d5 - - - - - . .
+     | g5 - a5 g5 eb5 - d5 - | eb5 - d5 bb4 a4 - - . | bb4 - a4 - g4 - eb4 - | d4 - - - . . . .
+koto   g3 d4 g3 d4 d3 a3 d3 a3 | g3 d4 g3 d4 d3 a3 d3 a3 | g3 d4 g3 d4 g3 d4 g3 d4 | d3 a3 d3 a3 d3 a3 d3 a3
+     | g3 d4 g3 d4 g3 d4 g3 d4 | eb3 bb3 eb3 bb3 d3 a3 d3 a3 | g3 d4 g3 d4 eb3 bb3 eb3 bb3 | d3 a3 d3 a3 d3 a3 d3 a3
+tuba   g2 . . g2 d2 . . d2 | g2 . . g2 d2 . . d2 | g2 . . g2 g2 . . g2 | d2 . . d2 d2 . a2 .
+     | g2 . . g2 g2 . . g2 | eb2 . . eb2 d2 . . d2 | g2 . . g2 eb2 . . eb2 | d2 . . d2 d2 . . .
+drums  K.k.t.k. | K.kkt.k.
+[C]
+shami  d4 . d4 . a4 . d4 . | eb4 . d4 . a4 . d4 . | d4 . d4 . bb4 . a4 . | g4 . eb4 . d4 . . .
+tuba   d2 . . . d2 . . . | d2 . . . d2 . . . | d2 . . . g2 . . . | eb2 . . . d2 . . .
+drums  K.kkK.kk | KkkkKkkk | K.kkK.kk | KtKtKttt
+
+; ---------------------------------------------------------------- world 1, the village
+
+; out the door and down the road. he's hungry but he's optimistic.
+@ROAD speed=132 rooms=W1A
+play A B A C
+[A]
+reed   c5 - g4 a4 c5 - d5 - | e5 - d5 c5 a4 - g4 - | a4 - c5 a4 g4 - e4 - | d4 - e4 g4 a4 - . .
+     | c5 - g4 a4 c5 - d5 - | e5 - g5 e5 d5 - c5 - | a4 - c5 d5 e5 d5 c5 a4 | c5 - - . c5 - . .
+koto   . e4+g4 . e4+g4 . e4+g4 . e4+g4 | . e4+g4 . e4+g4 . c4+e4 . c4+e4 | . c4+e4 . c4+e4 . e4+g4 . e4+g4 | . d4+g4 . d4+g4 . d4+g4 . d4+g4
+     | . e4+g4 . e4+g4 . e4+g4 . e4+g4 | . e4+g4 . e4+g4 . d4+g4 . d4+g4 | . c4+e4 . c4+e4 . d4+g4 . d4+g4 | . e4+g4 . e4+g4 . e4+g4 . .
+tuba   c3 . g2 . c3 . g2 . | c3 . g2 . a2 . e2 . | a2 . e2 . c3 . g2 . | g2 . d2 . g2 . d2 .
+     | c3 . g2 . c3 . g2 . | c3 . g2 . g2 . d2 . | a2 . e2 . g2 . d2 . | c3 . g2 . c3 . . .
+drums  K.t.K.t. | K.t.Kkt.
+[B]
+flute  e5 - - d5 e5 - g5 - | a5 - g5 e5 d5 - - . | c5 - - a4 c5 - d5 - | e5 - d5 c5 d5 - - .
+     | e5 - - d5 e5 - g5 - | a5 - c6 a5 g5 - - . | a5 - g5 e5 d5 - e5 - | c5 - - - - - . .
+koto   a3 e4 a4 e4 a3 e4 a4 e4 | f3 c4 a4 c4 g3 d4 g4 d4 | a3 e4 a4 e4 a3 e4 a4 e4 | c4 g4 e4 g4 g3 d4 g4 d4
+     | a3 e4 a4 e4 a3 e4 a4 e4 | f3 c4 a4 c4 c4 g4 e4 g4 | f3 c4 a4 c4 g3 d4 g4 d4 | c4 g4 e4 g4 c4 g4 e4 g4
+tuba   a2 . . a2 e2 . . . | f2 . . . g2 . . . | a2 . . a2 e2 . . . | c3 . . . g2 . . .
+     | a2 . . a2 e2 . . . | f2 . . . c3 . . . | f2 . . . g2 . . . | c3 . g2 . c3 . . .
+drums  K..kt... | K..kt.t.
+[C]
+reed   g4 . g4 a4 c5 . c5 d5 | e5 . e5 d5 c5 - a4 - | g4 . g4 a4 c5 . d5 . | e5 - d5 - d5 - . .
+     | g5 . g5 e5 d5 . d5 c5 | a4 . a4 c5 d5 - e5 - | g5 - e5 d5 c5 - a4 - | c5 . c5 . c5 - . .
+shami  c4 . e4 . g4 . e4 . | c4 . e4 . a3 . e4 . | c4 . e4 . g4 . e4 . | g3 . d4 . g3 . d4 .
+     | c4 . e4 . g3 . d4 . | a3 . e4 . g3 . d4 . | c4 . e4 . a3 . e4 . | c4 . g3 . c4 . . .
+tuba   c3 . . . c3 . g2 . | c3 . . . a2 . e2 . | c3 . . . c3 . g2 . | g2 . . . g2 . d2 .
+     | c3 . . . g2 . d2 . | a2 . . . g2 . d2 . | c3 . . . a2 . e2 . | c3 . g2 . c3 . . .
+drums  K.ttK.t. | K.ttKkt.
+
+; the bamboo. something in there is watching him, and it's probably a rice ball.
+@BAMBOO speed=138 rooms=W1B
+play A A B C
+[A]
+shami  e4 . a4 . b4 . c5 b4 | a4 - . . e4 . . . | e4 . a4 . b4 . c5 e5 | b4 - - . . . . .
+     | f5 . e5 . c5 . b4 a4 | c5 . b4 . a4 . f4 . | e4 . f4 a4 b4 . c5 b4 | a4 - - . . . . .
+tuba   a2 . . . e2 . . . | a2 . . e3 . . e2 . | a2 . . . e2 . . . | e2 . . b2 . . e2 .
+     | f2 . . . c3 . . . | f2 . . c3 . . f2 . | e2 . . . b2 . . . | a2 . . e2 a2 . . .
+drums  K..c..t. | K..c.kt.
+[B]
+flute  c5 - - b4 a4 - b4 - | c5 - e5 - f5 - e5 - | c5 - - b4 a4 - f4 - | e4 - - - - - . .
+     | f4 - - a4 b4 - c5 - | e5 - f5 - e5 - c5 - | b4 - c5 b4 a4 - f4 - | e4 - - - - - . .
+koto   a3 e4 a4 e4 a3 e4 a4 e4 | a3 e4 a4 e4 f3 c4 a4 c4 | f3 c4 a4 c4 f3 c4 a4 c4 | e3 b3 e4 b3 e3 b3 e4 b3
+     | f3 c4 a4 c4 f3 c4 a4 c4 | a3 e4 a4 e4 a3 e4 a4 e4 | f3 c4 a4 c4 f3 c4 a4 c4 | e3 b3 e4 b3 e3 b3 e4 b3
+tuba   a2 - - . a2 . . . | a2 - - . f2 . . . | f2 - - . f2 . . . | e2 - - . e2 . . .
+     | f2 - - . f2 . . . | a2 - - . a2 . . . | f2 - - . f2 . . . | e2 - - . e2 . b2 .
+drums  K..t..k. | K..t.kk.
+[C]
+shami  a4 . a4 b4 c5 . b4 a4 | f4 . a4 . e4 . . . | a4 . a4 b4 c5 . e5 . | f5 . e5 . c5 . b4 .
+reed   . . . . . . . . | . . . . e5 . f5 e5 | . . . . . . . . | . . . . . . . .
+tuba   a2 . a2 . e3 . a2 . | f2 . f2 . e2 . e2 . | a2 . a2 . e3 . a2 . | f2 . f2 . e2 . e2 .
+drums  K.t.Kkt. | K.t.Kktt
+
+; ---------------------------------------------------------------- world 2, the bathhouse
+
+; wet floors. it's a waltz, because he's sliding around anyway.
+@BATH speed=168 beats=3 rooms=W2A
+play A A B A C
+[A]
+reed   a4 - - - bb4 a4 | g4 - f4 - g4 - | a4 - - - c5 a4 | g4 - - - - .
+     | a4 - - - bb4 c5 | d5 - c5 - bb4 - | a4 - g4 - e4 - | f4 - - - - .
+koto   . . a3+c4 . a3+c4 . | . . bb3+d4 . bb3+d4 . | . . a3+c4 . a3+c4 . | . . bb3+c4 . bb3+c4 .
+     | . . a3+c4 . a3+c4 . | . . bb3+d4 . bb3+d4 . | . . bb3+e4 . bb3+e4 . | . . a3+c4 . a3+c4 .
+tuba   f2 - . . . . | g2 - . . . . | f2 - . . . . | c3 - . . . .
+     | f2 - . . . . | bb2 - . . . . | c3 - . . . . | f2 - . . . .
+drums  K.t.t. | K.t.t.
+[B]
+flute  d5 - - - c#5 d5 | f5 - d5 - bb4 - | c5 - - - b4 c5 | a4 - - - - .
+     | bb4 - - - a4 bb4 | d5 - bb4 - g4 - | g4 - a4 - b4 - | c5 - - - - .
+koto   . . bb3+f4 . bb3+f4 . | . . bb3+d4 . bb3+d4 . | . . a3+f4 . a3+f4 . | . . a3+c4 . a3+c4 .
+     | . . bb3+d4 . bb3+d4 . | . . bb3+d4 . bb3+d4 . | . . b3+f4 . b3+f4 . | . . bb3+e4 . bb3+e4 .
+tuba   bb2 - . . . . | bb2 - . . . . | f2 - . . . . | f2 - . . . .
+     | g2 - . . . . | g2 - . . . . | g2 - . . . . | c3 - . . . .
+drums  K.h.h. | K.h.hh
+[C]
+reed   c5 . c5 . d5 . | c5 - a4 - f4 - | bb4 . bb4 . c5 . | bb4 - g4 - e4 -
+     | a4 . bb4 . b4 . | c5 - d5 - c5 - | bb4 - g4 - e4 - | f4 - . . . .
+bell   f5 . . . . . | . . a5 . . . | g5 . . . . . | . . bb5 . . .
+     | f5 . . . . . | . . a5 . . . | g5 . . . . . | f5 . . . . .
+koto   . . a3+c4 . a3+c4 . | . . a3+c4 . a3+c4 . | . . bb3+d4 . bb3+d4 . | . . bb3+c4 . bb3+c4 .
+     | . . a3+c4 . g3+d4 . | . . a3+c4 . a3+c4 . | . . bb3+c4 . bb3+c4 . | . . a3+c4 . . .
+tuba   f2 - . . . . | f2 - . . . . | g2 - . . . . | c3 - . . . .
+     | f2 - . . g2 - | a2 - . . . . | c3 - . . . . | f2 - . . . .
+drums  K.t.t. | K.t.tt
+
+; deeper in, where the steam is. lazy, and a bit suspicious.
+@STEAM speed=118 swing=60 rooms=W2B
+play A A B A
+[A]
+flute  b4 - - g4 e4 - g4 - | a4 - b4 a4 f#4 - - . | g4 - - e4 d4 - e4 - | f#4 - - - b3 - - .
+     | b4 - - g4 b4 - d5 - | c#5 - b4 a4 f#4 - - . | g4 - a4 - b4 - f#4 - | e4 - - - - - . .
+koto   . e4+g4 . . e4+g4 . . e4+g4 | . c#4+e4 . . c#4+e4 . . c#4+e4 | . c4+e4 . . c4+e4 . . c4+e4 | . b3+d#4 . . b3+d#4 . . b3+d#4
+     | . e4+g4 . . e4+g4 . . e4+g4 | . c#4+e4 . . c#4+e4 . . c#4+e4 | . c4+e4 . . b3+d#4 . . b3+d#4 | . e4+g4 . . e4+g4 . . .
+tuba   e2 . . b2 e2 . b2 . | a2 . . e3 a2 . e2 . | c3 . . g2 c3 . g2 . | b2 . . f#2 b2 . f#2 .
+     | e2 . . b2 e2 . b2 . | a2 . . e3 a2 . e2 . | c3 . . . b2 . . . | e2 . b2 . e2 . . .
+drums  K.h.t.hh | K.h.t.h.
+[B]
+reed   e5 . d5 . b4 . g4 . | a4 - - - . . b4 a4 | g4 . a4 . b4 . d5 . | e5 - - - . . . .
+     | g5 . e5 . d5 . b4 . | c5 - - - . . b4 a4 | b4 . a4 . g4 . f#4 . | e4 - - - . . . .
+bell   . . . . . . . . | . . . . e6 . . . | . . . . . . . . | . . . . . . b5 .
+koto   e3 b3 e4 b3 g3 b3 e4 b3 | a3 e4 c4 e4 a3 e4 c4 e4 | g3 d4 b3 d4 g3 d4 b3 d4 | e3 b3 e4 b3 g3 b3 e4 b3
+     | e3 b3 e4 b3 g3 b3 e4 b3 | a3 e4 c4 e4 a3 e4 c4 e4 | b3 f#4 d#4 f#4 b3 f#4 d#4 f#4 | e3 b3 e4 b3 g3 b3 e4 .
+tuba   e2 - - . e2 . . . | a2 - - . a2 . . . | g2 - - . g2 . . . | e2 - - . e2 . . .
+     | e2 - - . e2 . . . | a2 - - . a2 . . . | b2 - - . b2 . . . | e2 - - . e2 . b2 .
+drums  K.h.t.h. | K.hkt.h.
+
+; ---------------------------------------------------------------- world 3, the kitchen
+
+; everything's on fire, and that's just the normal amount of fire.
+@KITCHEN speed=156 rooms=W3A
+play A A B C A B
+[A]
+shami  e5 . e5 f5 e5 . d5 . | c5 . b4 a4 b4 - . . | e5 . e5 f5 e5 . a5 . | g#5 - f5 - e5 - . .
+     | a5 . a5 g5 f5 . e5 . | d5 . e5 f5 e5 - . . | d5 . c5 b4 c5 . b4 a4 | b4 - a4 . a4 - . .
+koto   . a3+e4 . a3+e4 . a3+e4 . a3+e4 | . a3+e4 . a3+e4 . g#3+e4 . g#3+e4 | . a3+e4 . a3+e4 . a3+e4 . a3+e4 | . g#3+e4 . g#3+e4 . g#3+e4 . g#3+e4
+     | . a3+f4 . a3+f4 . a3+f4 . a3+f4 | . a3+d4 . a3+d4 . a3+e4 . a3+e4 | . a3+d4 . a3+d4 . a3+e4 . a3+e4 | . g#3+e4 . . . a3+e4 . .
+tuba   a2 . e2 . a2 . e2 . | a2 . e2 . e2 . b2 . | a2 . e2 . a2 . e2 . | e2 . b2 . e2 . b2 .
+     | f2 . c3 . f2 . c3 . | d3 . a2 . a2 . e2 . | d3 . a2 . a2 . e2 . | e2 . e2 . a2 . . .
+drums  K.hkt.h. | K.hktkh.
+[B]
+reed   a4 - c5 - e5 - d5 c5 | d5 - f5 - a5 - - . | g5 - f5 e5 d5 - e5 f5 | e5 - - - - - . .
+     | a4 - c5 - e5 - d5 c5 | d5 - f5 - a5 - - . | g#5 - b5 - g#5 - e5 - | a5 - - - . . . .
+koto   a3 e4 c4 e4 a3 e4 c4 e4 | d3 a3 f4 a3 d3 a3 f4 a3 | g3 d4 b3 d4 g3 d4 b3 d4 | a3 e4 c4 e4 g3 e4 c4 e4
+     | a3 e4 c4 e4 a3 e4 c4 e4 | d3 a3 f4 a3 d3 a3 f4 a3 | e3 b3 g#3 b3 e3 b3 g#3 b3 | a3 e4 c4 e4 a3 e4 c4 e4
+tuba   a2 . . a2 . . a2 . | d3 . . d3 . . a2 . | g2 . . g2 . . d3 . | c3 . . c3 . . g2 .
+     | a2 . . a2 . . a2 . | d3 . . d3 . . a2 . | e2 . . e2 . . b2 . | a2 . . a2 . e2 . .
+drums  K.h.t.hk | K.hkt.h.
+[C]
+shami  a4 a4 . a4 . a4 c5 . | b4 b4 . b4 . b4 d5 . | c5 c5 . c5 . c5 e5 . | d5 c5 b4 a4 g#4 . e4 .
+tuba   a2 a2 . a2 . a2 a2 . | g#2 g#2 . g#2 . g#2 g#2 . | a2 a2 . a2 . a2 a2 . | e2 . e2 . e2 . b2 .
+drums  KKhKhKt. | KKhKhKt. | KKhKhKt. | KtKtKttt
+
+; the back of the kitchen. he's found the beat the chefs chop to.
+@CHOPPING speed=144 swing=64 rooms=W3B
+play A A B A C
+[A]
+reed   d5 - . a4 c5 - a4 . | g4 - g#4 a4 . . f4 g4 | a4 - . f4 g4 - f4 . | d4 - . . . . . .
+     | d5 - . a4 c5 - d5 . | f5 - . d5 c5 - a4 . | g4 - g#4 a4 c5 - a4 . | d5 - - . . . . .
+tuba   d2 - f2 - a2 - b2 - | c3 - b2 - a2 - f2 - | d2 - f2 - a2 - b2 - | c3 - a2 - f2 - e2 -
+     | g2 - b2 - d3 - e3 - | f3 - e3 - d3 - b2 - | a2 - g2 - e2 - c#2 - | d2 - a2 - d2 - . .
+koto   . . . d4+f4 . . . . | . . . d4+f4 . . d4+f4 . | . . . d4+f4 . . . . | . . . c4+f4 . . c4+e4 .
+     | . . . b3+f4 . . . . | . . . b3+f4 . . b3+f4 . | . . . c#4+g4 . . . . | . . . d4+f4 . . d4+f4 .
+drums  h.chh.ch | h.chhkc.
+[B]
+flute  f5 - - d5 f5 - g5 - | a5 - - - f5 - d5 - | c5 - - a4 c5 - d5 - | a4 - - - - - . .
+     | f5 - - d5 f5 - g5 - | a5 - c6 a5 g5 - f5 - | e5 - g5 - e5 - c#5 - | d5 - - - - - . .
+koto   . a3+d4 . . . a3+d4 . . | . a3+d4 . . . a3+d4 . . | . a3+c4 . . . a3+c4 . . | . a3+c4 . . . a3+c4 . .
+     | . bb3+d4 . . . bb3+d4 . . | . a3+f4 . . . bb3+d4 . . | . a3+g4 . . . a3+g4 . . | . a3+d4 . . . a3+d4 . .
+tuba   d3 - c3 - a2 - f2 - | d2 - f2 - a2 - c3 - | f2 - a2 - c3 - d3 - | f3 - d3 - c3 - a2 -
+     | bb2 - a2 - g2 - f2 - | f2 - a2 - bb2 - d3 - | a2 - g2 - e2 - a2 - | d2 - f2 - a2 - c3 -
+drums  h.chh.ch | h.chh.ck
+[C]
+shami  d4 . f4 . g4 g#4 a4 . | c5 . a4 . g4 f4 d4 . | d4 . f4 . g4 g#4 a4 . | d5 . . . d5 . . .
+tuba   d2 . . . . . d2 . | d2 . . . . . d2 . | d2 . . . . . d2 . | g2 . g#2 . a2 . a2 .
+drums  ccc.cccc | ccc.cccc | ccc.cccc | K.K.Kttt
+
+; ---------------------------------------------------------------- world 4, the sky
+
+; nothing up here but clouds. he's surprisingly light on his feet.
+@CLOUDS speed=124 rooms=W4A
+play A B A C
+[A]
+flute  f5 - - - c5 - d5 - | f5 - g5 - a5 - - - | g5 - - f5 d5 - c5 - | d5 - - - - - . .
+     | f5 - - - c5 - d5 - | f5 - g5 - c6 - - - | a5 - g5 f5 g5 - a5 - | f5 - - - - - . .
+bell   f4 c5 f5 c5 a4 c5 f5 c5 | f4 c5 f5 c5 a4 c5 f5 c5 | bb4 d5 f5 d5 bb4 d5 f5 d5 | bb4 d5 f5 d5 c5 e5 g5 e5
+     | f4 c5 f5 c5 a4 c5 f5 c5 | d4 a4 d5 a4 f4 a4 d5 a4 | bb4 d5 f5 d5 c5 e5 g5 e5 | f4 c5 f5 c5 a4 c5 f5 .
+tuba   f2 - - . c3 - - . | f2 - - . a2 - - . | bb2 - - . f2 - - . | bb2 - - . c3 - - .
+     | f2 - - . c3 - - . | d3 - - . a2 - - . | bb2 - - . c3 - - . | f2 - - . f2 . c3 .
+drums  K...t... | K...t.h.
+[B]
+reed   a5 - g5 f5 c5 - f5 - | g5 - - - . . . . | f5 - d5 c5 a4 - c5 - | d5 - - - . . . .
+     | a5 - g5 f5 c5 - f5 - | g5 - a5 - c6 - a5 - | bb5 - a5 f5 g5 - f5 - | g5 - - - - - . .
+koto   f3 c4 f4 c4 a3 c4 f4 c4 | c4 g4 e4 g4 c4 g4 e4 g4 | f3 c4 f4 c4 a3 c4 f4 c4 | bb3 f4 d4 f4 bb3 f4 d4 f4
+     | f3 c4 f4 c4 a3 c4 f4 c4 | c4 g4 e4 g4 f3 c4 f4 c4 | bb3 f4 d4 f4 bb3 f4 d4 f4 | c4 g4 e4 g4 c4 g4 e4 g4
+tuba   f2 . . c3 f2 . . . | c3 . . g2 c3 . . . | f2 . . c3 f2 . . . | bb2 . . f2 bb2 . . .
+     | f2 . . c3 f2 . . . | c3 . . . f2 . . . | bb2 . . f2 bb2 . . . | c3 . . g2 c3 . g2 .
+drums  K.h.t.h. | K.hkt.hh
+[C]
+flute  c6 - - a5 f5 - a5 - | g5 - - f5 d5 - - . | f5 - - d5 c5 - f5 - | g5 - - - a5 - - -
+     | c6 - - a5 f5 - a5 - | g5 - - f5 d5 - - . | c5 - d5 - f5 - g5 - | f5 - - - - - . .
+bell   a4 c5 f5 c5 a4 c5 f5 c5 | bb4 d5 f5 d5 bb4 d5 f5 d5 | a4 c5 f5 c5 a4 c5 f5 c5 | g4 c5 e5 c5 a4 c5 f5 c5
+     | a4 c5 f5 c5 a4 c5 f5 c5 | bb4 d5 f5 d5 bb4 d5 f5 d5 | g4 c5 e5 c5 g4 c5 e5 c5 | a4 c5 f5 c5 a4 c5 f5 .
+tuba   f2 - - - - - . . | bb2 - - - - - . . | f2 - - - - - . . | c3 - - - f2 - - -
+     | a2 - - - - - . . | bb2 - - - - - . . | c3 - - - c2 - - - | f2 - - - - - . .
+drums  K....... | t.......
+
+; the last one. he's a long way up, it's windy, and lunch is very close now.
+@HIGH speed=148 rooms=W4B
+play A A B C A B+2
+[A]
+reed   e5 - - b4 e5 - f#5 - | g5 - f#5 e5 d5 - b4 - | c5 - - d5 e5 - g5 - | f#5 - - - d5 - . .
+     | e5 - - b4 e5 - f#5 - | g5 - a5 - b5 - a5 g5 | e5 - - g5 f#5 - d5 - | e5 - - - - - . .
+koto   e3 b3 e4 b3 g3 b3 e4 b3 | g3 d4 b3 d4 g3 d4 b3 d4 | c3 g3 e4 g3 c3 g3 e4 g3 | d3 a3 d4 a3 f#3 a3 d4 a3
+     | e3 b3 e4 b3 g3 b3 e4 b3 | g3 d4 b3 d4 g3 d4 b3 d4 | c3 g3 e4 g3 d3 a3 d4 a3 | e3 b3 e4 b3 g3 b3 e4 b3
+tuba   e2 . e2 e2 . e2 b2 . | g2 . g2 g2 . g2 d3 . | c3 . c3 c3 . c3 g2 . | d3 . d3 d3 . d3 a2 .
+     | e2 . e2 e2 . e2 b2 . | g2 . g2 g2 . g2 d3 . | c3 . c3 c3 d3 . d3 . | e2 . e2 e2 . b2 e2 .
+drums  K.h.t.hk | K.hkt.hk
+[B]
+flute  b5 - - a5 g5 - a5 - | b5 - g5 - d5 - - - | e5 - - f#5 g5 - e5 - | d5 - - - - - . .
+     | b5 - - a5 g5 - a5 - | b5 - d6 - b5 - g5 - | a5 - - g5 f#5 - d5 - | g5 - - - f#5 - - -
+koto   g3 d4 b3 d4 g3 d4 b3 d4 | g3 d4 b3 d4 g3 d4 b3 d4 | c3 g3 e4 g3 c3 g3 e4 g3 | d3 a3 f#4 a3 d3 a3 f#4 a3
+     | g3 d4 b3 d4 g3 d4 b3 d4 | e3 b3 e4 b3 e3 b3 e4 b3 | d3 a3 f#4 a3 d3 a3 f#4 a3 | g3 d4 b3 d4 b3 f#4 d#4 f#4
+tuba   g2 . . g2 d3 . . . | g2 . . g2 d3 . . . | c3 . . c3 g2 . . . | d3 . . d3 a2 . . .
+     | g2 . . g2 d3 . . . | e2 . . e2 b2 . . . | d3 . . d3 a2 . . . | g2 . . . b2 . . .
+drums  K.h.t.h. | K.hkt.hh
+[C]
+shami  e5 . e5 d5 b4 . e5 . | d5 . b4 a4 b4 - . . | g4 . a4 b4 d5 . b4 . | a4 - . . b4 - . .
+     | e5 . e5 d5 b4 . e5 . | g5 . e5 d5 e5 - . . | d5 . b4 a4 g4 . a4 . | b4 - - - - - . .
+tuba   e2 . . e2 . . e2 . | g2 . . g2 e2 . . . | g2 . . g2 . . g2 . | d3 . . . b2 . . .
+     | e2 . . e2 . . e2 . | g2 . . . e2 . . . | g2 . . g2 a2 . . . | b2 . b2 . b2 . b2 .
+drums  K..kK.t. | K..kK.tt
+
+; ---------------------------------------------------------------- special places
+
+; the rooms behind the secret doors. hardly anything happens, so hardly anything plays.
+@SECRET speed=84 rooms=SECRET1,SECRET2,SECRET3,SECRET4
+play A B
+[A]
+bell   a5 - - - e5 - - - | f5 - - - c5 - b4 - | a4 - - - b4 - c5 - | e5 - - - - - - -
+     | a5 - - - e5 - - - | f5 - - - b5 - a5 - | e5 - - - c5 - b4 - | a4 - - - - - - -
+koto   a3 . e4 . . . b3 . | f3 . c4 . . . . . | a3 . e4 . . . b3 . | e3 . b3 . . . . .
+[B]
+flute  . . . . e4 - f4 - | a4 - - - - - b4 - | c5 - - - b4 - a4 - | e4 - - - - - - -
+     | . . . . e4 - f4 - | a4 - - - - - c5 - | b4 - - - f4 - - - | e4 - - - - - - -
+koto   a3 . e4 . a4 . e4 . | f3 . c4 . a4 . c4 . | a3 . e4 . a4 . e4 . | e3 . b3 . e4 . b3 .
+
+; somebody's in the way, and he's much bigger than a rice ball.
+@BOSS speed=164 rooms=TOWERS,POOL,GRILL
+play A A B A C
+[A]
+reed   c5 . c5 eb5 c5 . g4 . | ab4 . g4 f4 g4 - . . | c5 . c5 eb5 f5 . eb5 . | g5 - - . f5 eb5 d5 .
+     | c5 . c5 eb5 c5 . g4 . | ab4 . g4 f4 eb4 - . . | f4 . g4 ab4 b4 . d5 . | c5 - - . c5 - . .
+shami  c4 c4 g4 c4 c4 g4 c4 c4 | c4 c4 g4 c4 c4 g4 c4 c4 | c4 c4 g4 c4 c4 g4 c4 c4 | g3 g3 d4 g3 g3 d4 g3 g3
+     | c4 c4 g4 c4 c4 g4 c4 c4 | ab3 ab3 eb4 ab3 ab3 eb4 ab3 ab3 | f3 f3 c4 f3 g3 d4 g3 g3 | c4 c4 g4 c4 c4 . c4 .
+tuba   c2 . c2 . c2 . g2 . | c2 . c2 . c2 . g2 . | c2 . c2 . c2 . eb2 . | g2 . g2 . g2 . d2 .
+     | c2 . c2 . c2 . g2 . | ab2 . ab2 . ab2 . eb2 . | f2 . f2 . g2 . g2 . | c2 . g2 . c2 . . .
+drums  K.tkK.t. | K.tkKkt.
+[B]
+reed   eb5 - - d5 c5 - d5 - | eb5 - f5 - g5 - - - | ab5 - - g5 f5 - eb5 - | d5 - - - - - . .
+     | eb5 - - d5 c5 - d5 - | eb5 - f5 - g5 - c6 - | b5 - - g5 f5 - d5 - | g5 - - - - - . .
+koto   c4 g4 eb4 g4 c4 g4 eb4 g4 | c4 g4 eb4 g4 c4 g4 eb4 g4 | f3 c4 ab3 c4 f3 c4 ab3 c4 | g3 d4 b3 d4 g3 d4 b3 d4
+     | c4 g4 eb4 g4 c4 g4 eb4 g4 | ab3 eb4 c4 eb4 ab3 eb4 c4 eb4 | g3 d4 b3 d4 g3 d4 b3 d4 | g3 d4 b3 d4 g3 d4 b3 d4
+tuba   c2 . . c2 c2 . . c2 | c2 . . c2 c2 . . c2 | f2 . . f2 f2 . . f2 | g2 . . g2 g2 . . g2
+     | c2 . . c2 c2 . . c2 | ab2 . . ab2 ab2 . . ab2 | g2 . . g2 g2 . . g2 | g2 . g2 . g2 g2 g2 g2
+drums  K.k.t.k. | K.kkt.kk
+[C]
+shami  c4 . . c4 . . db4 . | c4 . . c4 . . bb3 . | c4 . . c4 . . eb4 . | db4 . c4 . bb3 . g3 .
+tuba   c2 . . c2 . . db2 . | c2 . . c2 . . bb2 . | c2 . . c2 . . eb2 . | db2 . c2 . bb2 . g2 .
+drums  K..K..K. | K..K..K. | K..K..K. | KtKtKttt
+
+; the last boss. it starts out as a lullaby, and then he notices you're still there.
+@BABY speed=176 beats=3 rooms=NURSERY
+play A B B+2 C
+[A]
+bell   g5 - - - e5 - | g5 - - - e5 - | a5 - g5 - f5 - | e5 - - - - .
+     | f5 - - - d5 - | f5 - - - d5 - | g5 - f5 - d5 - | c5 - - - - .
+koto   c4 . e4 . g4 . | c4 . e4 . g4 . | f3 . c4 . a4 . | c4 . e4 . g4 .
+     | g3 . d4 . b3 . | g3 . d4 . b3 . | g3 . d4 . f4 . | c4 . e4 . g4 .
+[B]
+reed   g5 . g5 . e5 . | g5 . g5 . e5 . | ab5 . g5 . f5 . | eb5 - - - - .
+     | f5 . f5 . d5 . | f5 . f5 . d5 . | g5 . f5 . d5 . | c5 - - . . .
+shami  c4 c4 g4 c4 g4 c4 | c4 c4 g4 c4 g4 c4 | f3 f3 c4 f3 c4 f3 | c4 c4 g4 c4 g4 c4
+     | g3 g3 d4 g3 d4 g3 | g3 g3 d4 g3 d4 g3 | g3 g3 d4 g3 d4 g3 | c4 c4 g4 c4 g4 c4
+tuba   c2 . c2 . g2 . | c2 . c2 . g2 . | f2 . f2 . c3 . | c2 . c2 . g2 .
+     | g2 . g2 . d2 . | g2 . g2 . d2 . | g2 . g2 . b2 . | c3 . g2 . c2 .
+drums  K.t.t. | K.t.tk
+[C]
+reed   c5 - eb5 - g5 - | f#5 - - - g5 - | ab5 - g5 - f5 - | g5 - - - - .
+     | c5 - eb5 - ab5 - | g5 - - - f5 - | eb5 - d5 - b4 - | c5 - - - - .
+tuba   c2 . . . c2 . | c2 . . . c2 . | f2 . . . f2 . | g2 . . . g2 .
+     | ab2 . . . ab2 . | g2 . . . g2 . | g2 . . . g2 . | c2 . g2 . c2 .
+drums  K.kkk. | K.kkt.
+
+; everybody takes a bow.
+@CREDITS speed=104
+play A B A B
+[A]
+flute  d5 - - - a4 - b4 - | d5 - e5 - d5 - - - | g5 - - e5 d5 - b4 - | a4 - - - - - . .
+     | d5 - - - a4 - b4 - | d5 - e5 - g5 - - - | a5 - g5 e5 d5 - e5 - | d5 - - - - - . .
+koto   d3 a3 d4 a3 f#4 a3 d4 a3 | g3 d4 b3 d4 g3 d4 b3 d4 | e3 b3 g3 b3 g3 d4 b3 d4 | a3 e4 a4 e4 a3 e4 a4 e4
+     | d3 a3 d4 a3 f#4 a3 d4 a3 | g3 d4 b3 d4 e3 b3 g3 b3 | a3 e4 a4 e4 a3 e4 a4 e4 | d3 a3 d4 a3 f#4 a3 d4 a3
+tuba   d2 - - - a2 - - . | g2 - - - d2 - - . | e2 - - - g2 - - . | a2 - - - e2 - - .
+     | d2 - - - a2 - - . | g2 - - - e2 - - . | a2 - - - a2 - - . | d2 - - - d2 - - .
+drums  K...t... | K...t.k.
+[B]
+reed   b4 - d5 - g5 - e5 - | d5 - - b4 a4 - - . | g4 - b4 - d5 - e5 - | a4 - - - - - . .
+     | b4 - d5 - g5 - e5 - | a5 - - g5 e5 - - . | d5 - b4 - a4 - e5 - | d5 - - - - - . .
+koto   g3 d4 b3 d4 g3 d4 b3 d4 | d3 a3 f#4 a3 d3 a3 f#4 a3 | e3 b3 g3 b3 e3 b3 g3 b3 | a3 e4 a4 e4 a3 e4 a4 e4
+     | g3 d4 b3 d4 g3 d4 b3 d4 | a3 e4 a4 e4 a3 e4 a4 e4 | g3 d4 b3 d4 a3 e4 a4 e4 | d3 a3 f#4 a3 d4 a3 f#4 a3
+tuba   g2 - - . d2 - - . | d2 - - . a2 - - . | e2 - - . b2 - - . | a2 - - . e2 - - .
+     | g2 - - . d2 - - . | a2 - - . e2 - - . | g2 - - . a2 - - . | d2 - - . d2 . a2 .
+drums  K..kt... | K..kt.k.
+
+; ---------------------------------------------------------------- jingles
+; these play once, and the music waits until they're done.
+
+; beat a boss. or anything else that takes a whole page of congratulations.
+@WIN speed=150 once
+play A
+[A]
+reed   d5 . d5 d5 d5 . a4 . | b4 . d5 . e5 . g5 . | a5 - - - - - - .
+koto   a4 . a4 a4 a4 . d4 . | g4 . b4 . b4 . d5 . | d5+f#5 - - - - - - .
+tuba   d2 . d2 d2 d2 . d2 . | g2 . g2 . e2 . e2 . | d2 - - - - - - .
+drums  K.ttK.t. | K.K.K.K. | Ktttt...
+
+; that was his last rice ball. he falls down, and so does the tune.
+@LOSE speed=132 once
+play A
+[A]
+reed   a4 . g4 . f4 . e4 . | eb4 - - d4 - - . .
+tuba   d3 . c3 . bb2 . a2 . | ab2 - - d2 - - . .
+drums  K.t.K.t. | K..K....
+
+; he's learned something.
+@LEARN speed=140 once
+play A
+[A]
+bell   e5 g5 a5 b5 d6 - - - | e6 - - - - - . .
+koto   e4 g4 a4 b4 d5 - - - | a4+e5 - - - - - . .
+tuba   . . . . g2 - - - | a2 - - - - - . .
+
+; found something shiny.
+@STAR speed=150 once
+play A
+[A]
+bell   g5 a5 b5 d6 e6 - d6 e6 | g6 - - - - - . .
+koto   g4 a4 b4 d5 e5 - d5 e5 | b4+g5 - - - - - . .
+
+; found something old.
+@TABLET speed=112 once
+play A
+[A]
+flute  a4 - b4 - e5 - - - | d5 - e5 - - - . .
+koto   a3 e4 a4 e4 a3 e4 a4 e4 | g3 d4 a3 e4 a4 - . .
+
+; one bout done.
+@BOUT speed=168 once
+play A
+[A]
+shami  d5 . a4 d5 eb5 . d5 . | d5 - - . . . . .
+drums  K.ttK.t. | K.......
+
+; a small success. there are more of those than big ones.
+@GOOD speed=150 once
+play A
+[A]
+reed   g4 b4 d5 g5 . d5 g5 -
+koto   d4 g4 b4 d5 . b4 d5 -
+
+; the cup!
+@CUP speed=138 once
+play A
+[A]
+reed   d5 . a4 . d5 e5 . g5 | a5 - - g5 a5 - b5 - | a5 - g5 e5 g5 - e5 - | d5 - - - - - - .
+koto   a4 . d4 . a4 b4 . d5 | d5+f#5 - - d5 f#5 - g5 - | e5 - d5 b4 b4 - a4 - | a4+f#4 - - - - - - .
+tuba   d2 . a2 . d2 g2 . g2 | d2 . a2 . d3 . g2 . | a2 . e2 . g2 . a2 . | d2 - - - - - - .
+drums  K.t.K.tt | K.t.K.tt | K.t.KkKk | Ktttttt.

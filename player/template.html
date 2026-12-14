@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<!--
+  the page we play the game on. it has our own copy of the ROM in it, so it's not for the
+  internet. the one for everybody else is web.html.
+
+  this file is only the template. tools/build.py pastes a few things into it (look for CORE,
+  PLAY, ROM and APP between slashes and stars) and saves it as build/play.html. so change this
+  one, not that one.
+
+  there's a hidden extra: if the address ends in #test, nothing starts by itself and the tests
+  can take over. see tests/README.md.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sumo, Please! The Great Chanko Heist</title>
+<style>
+  :root { color-scheme: dark; --body: #23272e; --page: #14171b; --text: #d9dde3; --dim: #8b94a0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: var(--page); color: var(--text); font: 15px/1.5 system-ui, sans-serif;
+         display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 24px 16px; }
+  h1 { margin: 0; font-size: 22px; letter-spacing: .03em; text-align: center; }
+  .by { margin: -16px 0 0; color: var(--dim); }
+  .case { background: var(--body); border-radius: 18px; padding: 20px; width: min(100%, 808px); }
+  /* the glass is a bit bigger than the picture, like on the real thing. there are four layers in
+     it: the backing, the shadows, the pixels, and the thin lines between the pixels on top. the
+     pictures are only 96x64 and the browser blows them up, that's a lot less work than drawing
+     every pixel big. */
+  .glass { display: grid; place-items: center; width: 100%; aspect-ratio: 3 / 2; padding: 2%; border-radius: 6px;
+           background: linear-gradient(165deg, #b3bfa0, #a3af90 60%, #98a486);
+           box-shadow: inset 0 3px 9px #0009, inset 0 0 3px #000a, 0 1px 0 #ffffff14; }
+  .glass.plain { background: #fff; box-shadow: none; }
+  .lcd { position: relative; }
+  .lcd > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #lcd { image-rendering: pixelated; }
+  #shadow { opacity: .26; transform: translate(.5%, .9%); }
+  .plain #shadow, .plain #gaps { display: none; }
+  .bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
+  #status { margin-right: auto; color: var(--dim); }
+  button { font: inherit; color: var(--text); background: #343a44; border: 0; border-radius: 8px; padding: 6px 14px; cursor: pointer; }
+  button:hover { background: #424a56; }
+  button:focus-visible { outline: 2px solid #9fc2ff; outline-offset: 2px; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; margin: 0; width: min(100%, 520px); }
+  dt { white-space: nowrap; } dd { margin: 0; color: var(--dim); }
+  kbd { background: #343a44; border-radius: 5px; padding: 1px 7px; font: 13px ui-monospace, monospace; }
+</style>
+</head>
+<body>
+<h1>Sumo, Please! The Great Chanko Heist</h1>
+<p class="by">by Ryan Boyd</p>
+<div class="case">
+  <div class="glass" id="glass"><div class="lcd" id="stack">
+    <canvas id="shadow" width="96" height="64" aria-hidden="true"></canvas>
+    <canvas id="lcd" width="96" height="64" role="img" aria-label="Calculator screen"></canvas>
+    <div id="gaps"></div>
+  </div></div>
+  <div class="bar">
+    <span id="status" role="status">Starting the calculator</span>
+    <button id="pause">Pause</button>
+    <button id="tint">Plain gray</button>
+    <button id="restart">Start over</button>
+  </div>
+</div>
+<dl>
+  <dt><kbd>&larr;</kbd> <kbd>&rarr;</kbd></dt><dd>Walk</dd>
+  <dt><kbd>Z</kbd> or <kbd>Space</kbd></dt><dd>Jump, next line of talk (2nd)</dd>
+  <dt><kbd>X</kbd></dt><dd>Charge (ALPHA). Once flips them over, twice sends them flying</dd>
+  <dt><kbd>&darr;</kbd> in the air</dt><dd>Belly flop</dd>
+  <dt><kbd>&uarr;</kbd></dt><dd>Talk, go through a door</dd>
+  <dt><kbd>C</kbd></dt><dd>Throw salt, once learned (X,T,&theta;,n)</dd>
+  <dt><kbd>Enter</kbd> or <kbd>Esc</kbd></dt><dd>Menu: go home, or save and quit (MODE)</dd>
+  <dt>Controller</dt><dd>Bottom button is 2nd, left or right is ALPHA, top is X,T, and Start is MODE</dd>
+</dl>
+<!-- the emulator, player/ti83plus.js, goes in here -->
+<script>/*CORE*/</script>
+<script>
+const PARTS = { rom: '/*ROM*/', app: '/*APP*/', career: [/*CAREER*/] }, PAGE = {};
+</script>
+<!-- and this is what makes it go, player/play.js -->
+<script>/*PLAY*/</script>
+</body>
+</html>

@@ -1,0 +1,726 @@
+; every room in the game. levels/README.md explains what all the letters mean.
+;
+; quick version: @NAME starts a room, the blocks of 8 lines below it are pieces of it from
+; left to right, `people` says who the n's are, and `1 > ROOM:2` says where door 1 goes.
+;
+; ================================================================ front matter
+; only light gray stuff in here, because there's a logo on top of it. the ground is just a line,
+; the title screen wipes what's below to make room for "press 2nd".
+@TITLE theme=1
+|                              |
+|                              |
+|                              |
+|                              |
+|                              |
+|   M            M             |
+|     a    ,  P      a    ,  , |
+|##############################|
+
+; the stable, home. everybody's on the left, then come the four doors to the four worlds and
+; the one to the yard, and the master sits at the very end. don't put people between the
+; doors. we had that at first, and you'd keep talking to the cat when you wanted to go to the
+; bathhouse. the pot (p) only shows up once we've won it back.
+@HUB theme=1 numbers=1
+|                                                |
+|  i   i   i    i    i    i    i    i    i    i  |
+|:   :   :   :    :    :    :    :    :    :    :|
+|:f  :   :   :    :    :    :    :    :    :   f:|
+|:   :   :   :    :    :    :    :    :    :    :|
+|:   :   :   :    :    :    :    :    :    :    :|
+|: n : n : p : n P:  1 :  2 :  3 :  4 :  5 :  n :|
+|################################################|
+people 2 1 0 3
+1 > W1A:1
+2 > W2A:1
+3 > W3A:1
+4 > W4A:1
+5 > YARD:1
+
+; the yard behind the stable, for everything that isn't the story: the practice pole, the
+; fortune box, the ring (that's door 6, and it opens after the first boss). further back it's
+; empty at first. daruma, the statue, the duck, the crab and the baby turn up later. no clouds
+; above the pole, that's where the slaps get counted.
+@YARD theme=1
+|                                                  |
+|                 c            c          c        |
+|                                                  |
+|                       y                        y |
+|                       y                        y |
+|    M        t         y       M                y |
+|  1     n  ,  n     6  y   n , n    n  , n   n  y |
+|##################################################|
+people 4 6 7 27 24 25 26
+1 > HUB:5
+6 > RING:1
+
+; the ring. it's empty, RingTick in src/yard.asm sends them in. flat floor and nothing in the
+; way, since the last bout is a boss and they need the space.
+@RING theme=1 needs=1
+|              |
+|R  i      i  R|
+|R            R|
+|R            R|
+|R            R|
+|R            R|
+|R 1          R|
+|##############|
+1 > YARD:6
+
+; ================================================================ world 1: the village road
+; the first level. we show one thing at a time: walking and jumping, then a lonely
+; onigiri, then straw, then a hole, then the drum. the house with the grudges is for later,
+; when you've got salt. you go over the top until then.
+@W1A theme=1 star=1 move=1
+|                          |
+|   c           c          |
+|                          |
+|                   o o    |
+|                  =====   |
+|         h    M           |
+| 1   n,        a   ,   ,  |
+|##########################|
+
+|                        |
+|        c        c      |
+|            ooo         |
+|           =====        |
+|                        |
+|    oo         B      h |
+| ,n     a   ,  B a   ,  |
+|########   #############|
+
+|                          |
+|     c              c     |
+|                          |
+|          #########       |
+|          G   o G *#      |
+|       == G   o G  #      |
+|   n ,    G a   G  #  ,   |
+|##########################|
+
+|                          |
+|   c     oo          c    |
+|        ====              |
+|                  oo      |
+|    ==        ==  ==      |
+|                     M    |
+|  a    a  b      ,        |
+|#############    #########|
+
+|                          |
+|        ooooo             |
+|        =====             |
+|                          |
+|                   oBB    |
+|             ##    oBB  F |
+| , n O   ,   ##a a  BB    |
+|##########################|
+
+|                          |
+|     c         c          |
+|    z                     |
+|          ooo      z      |
+|         =====            |
+| h    ==       == ==      |
+|    a                 2   |
+|######            ########|
+people 8 9 17 10
+1 > HUB:1
+2 > W1B:1
+
+; crates, leeks and spikes. the tablet is up high in the second block. the star's in a chimney
+; near the end, and a normal jump doesn't get up there. not even the one after a belly flop.
+; the walls have to hang down that far, or you could jump off something outside and charge in.
+@W1B theme=1 tablet=1 star=2 move=2
+|                          |
+|  c        c              |
+|                          |
+|       y      y  oo  y    |
+|       y   oo y  ==  y    |
+|       y   BB y      y    |
+| 1 ,   y a BB y  b   y ,  |
+|##########################|
+
+|                          |
+|     c          T         |
+|               ===        |
+|                          |
+|    oo      ==            |
+|  ======                  |
+|         ==        l   l  |
+|###^^^^^^^^^^^^^##########|
+
+|                          |
+|   c           c          |
+|    o o o                 |
+|                oo        |
+|   CCCCCCC     ====       |
+|   #     #  b             |
+|   # ooF #      a  a a    |
+|##########################|
+
+|                          |
+|     c       c            |
+|  z        z      ooo     |
+|                  ===     |
+|     ==                   |
+|          O    ==     2   |
+|  #   l   #       ######  |
+|###^^^####^^^^^^^^########|
+
+|    R        R      |
+|    R o *  o R   c  |
+|    R   ##   R      |
+|    R        R      |
+|                    |
+|                    |
+| ,          ,    ,  |
+|####################|
+
+|            |
+|    c       |
+|            |
+|           y|
+|           y|
+|           y|
+|  n  ,  3  y|
+|############|
+people 15
+1 > W1A:2
+2 > SECRET1:1
+3 > TOWERS:1
+
+; the iron bar means you have to come back with hot sauce.
+@SECRET1 theme=1 tablet=2
+|RRRRRRRRRRRRRRRRRR|
+|R       I        R|
+|R ooo   I    T   R|
+|R ===   I   ===  R|
+|R       I        R|
+|R       I        R|
+|R 1   n I ooo    R|
+|##################|
+people 16
+1 > W1B:2
+
+; all the boss rooms are 14 wide, which is just a bit more than the screen.
+@TOWERS theme=1 boss=1
+|              |
+|R            R|
+|R i        i R|
+|R            R|
+|R        X   R|
+|R            R|
+|R 1          R|
+|##############|
+1 > W1B:3
+
+; ================================================================ world 2: the bathhouse
+; from here on, every world starts with something that needs the move you just learned: grudges
+; for the salt, a wall for the bubble hop, iron for the hot sauce. we had it all optional at
+; first, and people got the bubble hop and then never found a use for it.
+; wet floor from here on. door 2 is up on a ledge. it's a lot easier with the double jump, but
+; you can get there without it, and that's fine. the star's in an iron box, and you walk
+; underneath.
+@W2A theme=2 needs=1 star=3 move=3
+|        ##    |
+|   %    ##    |
+|        ##  % |
+|        ##    |
+|        GG    |
+|        GG    |
+| 1      GG    |
+|##############|
+
+|                          |
+|   wwww          %   %    |
+|   wwww                   |
+|                  ooo     |
+|                 =====    |
+|                          |
+|     n u     s         d  |
+|##########################|
+
+|                          |
+|  %    %    ooo   %       |
+|            ===           |
+|                          |
+|     ===         ===      |
+|                          |
+|                       s  |
+|###~~~~~~~~~~~~~~~~#######|
+
+|                          |
+|      wwwwww    oo        |
+|      wwwwww    oo        |
+|                BB        |
+|         CCCC   BB        |
+|         #  #   BB    ##  |
+| u  d    #oF#   BB  d ##  |
+|##########################|
+
+|                          |
+|       ############   %   |
+|   %   I          #       |
+|       I  o o o * #       |
+|  ===  ############       |
+|                          |
+|                 u        |
+|##########################|
+
+|                          |
+|  %        z       %      |
+|                          |
+|      oo                2 |
+|     ====              ===|
+|               ===        |
+|  ##            F         |
+|####~~~~~~~~~~####~~~~~###|
+
+|                          |
+|   wwww    %        %     |
+|   wwww                   |
+|          o o o           |
+|         =======          |
+|                     ##   |
+|  d   s     d    b   ##   |
+|##########################|
+
+|                          |
+|        z    %            |
+|                  z       |
+|       oo      oo         |
+|       ==      ==         |
+|   ==      ==      ==     |
+|                       3  |
+|###~~~~~~~~~~~~~~~~~######|
+people 11
+1 > HUB:2
+2 > SECRET2:1
+3 > W2B:1
+
+; more water and fewer places to stand. the star is behind the exit, at the very end: hop up
+; onto the first ledge, and then over the water to the other one.
+@W2B theme=2 needs=1 tablet=3 star=4 move=2
+|                          |
+|   %     wwwwwwww    %    |
+|         wwwwwwww         |
+|            oooo          |
+|            ====          |
+|        ##         ##     |
+| 1  u   ##   d  s  ##  d  |
+|##########################|
+
+|                          |
+|       T       %          |
+|      BB                  |
+|      ====      oo        |
+|                ==        |
+|    ==     ==        ==   |
+|                          |
+|##~~~~~~~~~~~~~~~~~~~~~###|
+
+|                          |
+|  wwww         wwww   %   |
+|  wwww   ooo   wwww       |
+|         ===              |
+|    CC         CC    z    |
+|    ##    O    ##         |
+|  b ##  d   d  ## s       |
+|##########################|
+
+|                          |
+|   z      %      z     %  |
+|                          |
+|      o    o    o    o    |
+|      =    =    =    =    |
+|                          |
+|                          |
+|####~~~~~~~~~~~~~~~~~~####|
+
+|      ##    |
+|      ##    |
+|  %   ##    |
+|      ##  % |
+|      G     |
+|      G     |
+|      G     |
+|############|
+
+|              |
+|    %     %   |
+|              |
+|   wwwwwww    |
+|   wwwwwww    |
+|              |
+| F  n  u   2  |
+|##############|
+
+|    R         R         R|
+|    R   o  o         o *R|
+|    R  ====== R      ###R|
+|    R         R         R|
+|                        R|
+|                        R|
+|   u                    R|
+|##############~~~~~~~~~~R|
+people 15
+1 > W2A:3
+2 > POOL:1
+
+; climb up there. the ducks are only in the way.
+@SECRET2 theme=2 tablet=4 needs=1
+|RRRRRRRRRRRRRRRRRRRR|
+|R    %   %    %  T R|
+|R              ====R|
+|R         ==       R|
+|R    ooo           R|
+|R    ===           R|
+|R 1      n d  d  d R|
+|####################|
+people 16
+1 > W2A:2
+
+; the duck's ring. that's a lot of duck for a room this size, so keep moving.
+@POOL theme=2 boss=2 needs=1
+|              |
+|R            R|
+|R %  wwww  % R|
+|R    wwww    R|
+|R            R|
+|R        X   R|
+|R 1          R|
+|##############|
+1 > W2B:2
+
+; ================================================================ world 3: the kitchen
+; sushi belts and fire. the iron in the sixth block is for later. so is the one before that, and
+; there you have to fly the whole way over and through it in one charge.
+@W3A theme=3 needs=2 star=5 move=3
+|                      |
+|   k   k        k     |
+|          ##          |
+|          ##          |
+|          ##          |
+|          ##          |
+| 1        ##          |
+|######################|
+
+|                          |
+|   k k k       k k        |
+|                    ooo   |
+|    f f f          =====  |
+|                          |
+|                  l       |
+|     n    a  a     b      |
+|#######>>>>>>>##<<<<<<####|
+
+|                          |
+|     k k k    oo   k k    |
+|              ==          |
+|                          |
+|       ==   ==   ==       |
+|                          |
+|                       g  |
+|####^^^^^^^^^^^^^^^^^#####|
+
+|                          |
+|  k k     g      g     k  |
+|                          |
+|     ooo     CC     ooo   |
+|     ===     ##     ===   |
+|             ##           |
+|  l     l    ##   l    l  |
+|##########################|
+
+|                              |
+|   k  k     k    #########    |
+|                 II     *#    |
+|                 II  oo  #    |
+|    ====         #########    |
+|                              |
+|         a                    |
+|##########<<<<<<<<<<##########|
+
+|                          |
+|    k  k       oooo  k    |
+|                          |
+|  f        >>>>>>>>       |
+|                       2  |
+|    >>>>>            IIIII|
+|                     I ooI|
+|###^^^^^^^^^^^^^^^^^######|
+
+|                          |
+|   k    k    k    k       |
+|           g              |
+|      BB      ooo         |
+|  f   BB     =====  f     |
+|      BB                  |
+|  b   BB  a  a  l  b    3 |
+|######<<<<<<<<<<<#########|
+people 12
+1 > HUB:3
+2 > SECRET3:1
+3 > W3B:1
+
+; belts over fire, gyoza over the belts. the star's in the oven, behind iron, a lot of fire and
+; a grudge. the way on goes over the top of it.
+@W3B theme=3 needs=2 tablet=5 star=6 move=3
+|                            |
+|    k      oo    oo    k    |
+|          ##    ##          |
+|          ##    ##          |
+|          ##    ##          |
+|          ##    ##          |
+| 1        ##    ##          |
+|#######^^^##^^^^##^^^^######|
+
+|                          |
+|  k  k   g     k   g  k   |
+|                          |
+|        oooo              |
+|       <<<<<<   >>>>>>    |
+|                          |
+|                          |
+|####^^^^^^^^^^^^^^^^^^^###|
+
+|                          |
+|    k  k  k   T           |
+|              ==          |
+|                    ooo   |
+|   f     O         ====   |
+|         #    CCC         |
+|  l   a  #  l ###  b   l  |
+|##########################|
+
+|                          |
+|  g      g       g        |
+|                          |
+|    o  o  o  o  o  o      |
+|                          |
+|    >>>>>>>>>>>>>>>>      |
+|                          |
+|###^^^^^^^^^^^^^^^^^^^####|
+
+|                              |
+|    k     k      k     k      |
+|                              |
+|          o  o  o  o          |
+|      ####################    |
+|      I               G *#    |
+|      I               G  #    |
+|########^^^^^^^^^#############|
+
+|                          |
+|    k   k   k   k         |
+|  ooo                     |
+|  ===              g      |
+|       #CCCCCC#           |
+|       # o F  #    ##     |
+| a b   #oooooo#  l ## a  a|
+|##########################|
+
+|              |
+|   k   k   k  |
+|              |
+|   f  f  f    |
+|              |
+|              |
+| F  n     2   |
+|##############|
+people 15
+1 > W3A:3
+2 > GRILL:1
+
+; same trick as the first one, with fire behind it.
+@SECRET3 theme=3 tablet=6 needs=2
+|RRRRRRRRRRRRRRRRRRRR|
+|R  k   k  I  k     R|
+|R         I     T  R|
+|R    ooo  I    ==  R|
+|R    ===  I        R|
+|R         I        R|
+|R 1   n   I^^^>>>^^R|
+|####################|
+people 16
+1 > W3A:2
+
+; the crab's kitchen.
+@GRILL theme=3 boss=3 needs=2
+|              |
+|R            R|
+|R k  k  k  k R|
+|R            R|
+|R   f    f   R|
+|R        X   R|
+|R 1          R|
+|##############|
+1 > W3B:2
+
+; ================================================================ world 4: the sky shrine
+; the sky. no water and no fire up here, just a long way down. the lounge is only for yokozuna,
+; and for the cat.
+@W4A theme=4 needs=3 star=7 move=4
+|         II   |
+|    c    II   |
+|         II   |
+|         II   |
+|         II   |
+|         II   |
+| 1       II   |
+|##############|
+
+|                          |
+|  c      c        c    c  |
+|                          |
+|               ooo        |
+|              =====       |
+|          ===       ===   |
+|     n                    |
+|#######              #####|
+
+|                          |
+|   c       c        c     |
+|      z          z        |
+|                          |
+|    ===   oo          oo  |
+|          ==   ===    ==  |
+|                          |
+|##                    ####|
+
+|                          |
+|     c        c      c    |
+|                          |
+|       oooo         oo    |
+|       ====         ==    |
+|                          |
+|  n   r        r          |
+|####################   ###|
+
+|                          |
+|    c                 c   |
+|                          |
+|         ##########       |
+|         V  i  i  *#      |
+|      == V         #      |
+|  n      V  o  n   #      |
+|##########################|
+
+|                          |
+|  c    g     c   g        |
+|                          |
+|                  O    2  |
+|    ==    ==    ##### ====|
+|                          |
+|                          |
+|##    ##    ##         ###|
+
+|                          |
+|    c        c      c     |
+|   z     z     z          |
+|    o     o     o         |
+|    =     =     =  ==     |
+|                          |
+|                       3  |
+|##                   #####|
+people 14 13 18 1
+1 > HUB:4
+2 > SECRET4:1
+3 > W4B:1
+
+; the tablet's behind iron, but by now we've got the sauce. the stack of iron further on
+; is taller than he can jump, so it's charge or nothing. the tunnel at the end is too low to jump
+; in, and the hole in it is too wide for a short charge, and then there's iron on the other side. everything to the left of the entrance
+; is the final exam: you need all four moves for it, one after the other.
+@W4B theme=4 needs=3 tablet=7 star=8 move=4
+|R     RRRRRRRRRRRRRRRRRRR   |
+|R*    RRRRRRRRRRRRRRRRRRR c |
+|R##   RRRRRRRRRRRRRRRRRRR   |
+|R     RRRRRRRRRRRRRRRRRRR   |
+|R        oo  I oo G    V    |
+|R            I    G    V    |
+|R            I    G    V    |
+|############################|
+
+|                          |
+|     c       c       c    |
+|             t            |
+|           oo   oo        |
+|           =======        |
+|                          |
+| 1     r   b   r          |
+|####################   ###|
+
+|                          |
+|   c       g      c   g   |
+|                          |
+|     II      ooo          |
+|     II     =====    ==   |
+|     II                   |
+|   T II             d  d  |
+|########   ##   ##########|
+
+|                          |
+|  c    z    c        z    |
+|                          |
+|              F           |
+|   ===   O    ===  ====   |
+|                          |
+|                          |
+|##                      ##|
+
+|                          |
+|    c     II     c        |
+|    ooo   II  ooo         |
+|    ===   II  ===         |
+|          II              |
+|          II         ##   |
+|      b   II    r  l ##   |
+|##########################|
+
+|   ######################   |
+|   ######################   |
+|   ######################   |
+|   ######################   |
+|                     II     |
+|         o  o  o     II     |
+|                     II     |
+|#######           ##########|
+
+|                |
+|  c    c    c   |
+|                |
+|                |
+|                |
+|                |
+| F  n  F   2  , |
+|################|
+people 15
+1 > W4A:3
+2 > NURSERY:1
+
+; one wide gap and not much to stand on.
+@SECRET4 theme=4 tablet=8 needs=3
+|RRRRRRRRRRRRRRRRRRRRRRRR|
+|R    c      c       T  R|
+|R                   == R|
+|R      oo              R|
+|R      ==   ==         R|
+|R                      R|
+|R 1   n                R|
+|########             ###|
+people 16
+1 > W4A:2
+
+; the baby's room. 14 wide like the others, and he's in the way for most of it.
+@NURSERY theme=4 boss=4 needs=3
+|              |
+|R c        c R|
+|R    c  c    R|
+|R            R|
+|R        X   R|
+|R            R|
+|R 1          R|
+|##############|
+1 > W4B:2

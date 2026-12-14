@@ -1,0 +1,5 @@
+Somebody took the chanko pot, and the men are *hungry*. Go and get it back! Sumo, Please! The Great Chanko Heist is a fast sumo platformer with smooth scrolling and four shades of gray. Charge through walls, belly flop through crates, and knock rice balls into other rice balls. There are four worlds with a boss in each, and every boss teaches you a move. You'll need it for the next world, and to reach secrets in the levels you've already beaten. There's also a tournament, a shop, and a daruma with eight wishes. It's an app, so you don't need a shell. It takes 48 KB of archive, and about 15 KB of free RAM while you play.
+
+Inspired by games such as Wario Land, Metroidvania style games, and beyond. I hope you like it!
+
+For the TI-83+ and TI-84+. I've tested it on emulators, but not on real hardware yet. Please back up first, and tell me how it goes!
